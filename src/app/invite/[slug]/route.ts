@@ -25,7 +25,11 @@ export async function GET(request: Request, { params }: RouteProps) {
     }
 
     const templateId = invitation.templateId || "template_3";
-    const filePath = path.join(process.cwd(), "src", "templates-source", `${templateId}.html`);
+    let filePath = path.join(process.cwd(), "src", "templates-source", `${templateId}.html`);
+
+    if (!fs.existsSync(filePath)) {
+      filePath = path.join(process.cwd(), "public", "demos", templateId, "index.html");
+    }
 
     if (!fs.existsSync(filePath)) {
       console.error(`Template source file not found: ${filePath}`);

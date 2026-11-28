@@ -53,18 +53,7 @@ function SuccessContent() {
     if (slug && typeof window !== "undefined") {
       const host = window.location.host;
       const protocol = window.location.protocol;
-      let cleanHost = host;
-      if (cleanHost.startsWith("www.")) {
-        cleanHost = cleanHost.substring(4);
-      }
-      
-      const baseDomain = process.env.NEXT_PUBLIC_BASE_DOMAIN || cleanHost;
-      if (cleanHost.includes("localhost")) {
-        const port = window.location.port ? `:${window.location.port}` : "";
-        setLiveUrl(`${protocol}//${slug}.localhost${port}`);
-      } else {
-        setLiveUrl(`${protocol}//${slug}.${baseDomain}`);
-      }
+      setLiveUrl(`${protocol}//${host}/invite/${slug}`);
     }
   }, [slug]);
 

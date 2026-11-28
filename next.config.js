@@ -9,6 +9,11 @@ const nextConfig = {
     ],
   },
   optimizeFonts: false,
+  experimental: {
+    outputFileTracingIncludes: {
+      '/invite/**': ['./src/templates-source/**/*', './public/demos/**/*'],
+    },
+  },
 };
 
 module.exports = nextConfig;
