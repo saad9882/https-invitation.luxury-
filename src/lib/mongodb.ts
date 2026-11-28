@@ -1,4 +1,12 @@
 import { MongoClient } from "mongodb";
+import dns from "dns";
+
+// Use standard public DNS resolvers as fallback to ensure SRV records resolve cleanly
+try {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+} catch {
+  // Ignore in environments where setServers is restricted
+}
 
 // Fail fast (10s) instead of the driver default (30s) so a bad cluster address
 // surfaces as a clear error before serverless function timeouts kick in.
