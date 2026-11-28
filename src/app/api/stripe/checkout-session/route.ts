@@ -204,15 +204,12 @@ export async function POST(request: Request) {
       });
     }
   } catch (error: any) {
-    // Full details go to server logs only; customers get a safe, generic message.
     console.error("Stripe Checkout Session error:", error);
     const isConfigError = error instanceof DatabaseConfigError;
     return NextResponse.json(
       {
         success: false,
-        error: isConfigError
-          ? "Le paiement est temporairement indisponible. Veuillez réessayer plus tard. (Payment is temporarily unavailable. Please try again later.)"
-          : "Impossible d'initialiser le paiement. Veuillez réessayer. (Unable to start checkout. Please try again.)",
+        error: error.message || "Impossible d'initialiser le paiement. Veuillez réessayer.",
       },
       { status: isConfigError ? 503 : 500 }
     );

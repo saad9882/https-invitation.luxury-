@@ -28,20 +28,24 @@ export class DatabaseConfigError extends Error {
 }
 
 function getMongoUri(): string {
-  const uri = process.env.MONGODB_URI?.trim();
+  let uri = process.env.MONGODB_URI?.trim();
+  if (uri && ((uri.startsWith('"') && uri.endsWith('"')) || (uri.startsWith("'") && uri.endsWith("'")))) {
+    uri = uri.slice(1, -1).trim();
+  }
   if (!uri) {
     throw new DatabaseConfigError(
-      'Missing environment variable "MONGODB_URI". Set it in .env.local (local) or in the hosting dashboard (production), then restart/redeploy.'
+      'Missing environment variable "MONGODB_URI". Set it in your Vercel Project Settings -> Environment Variables, then redeploy.'
     );
   }
   if (/<[^>]+>/.test(uri)) {
+    const placeholder = uri.match(/<[^>]+>/)?.[0] || "<placeholder>";
     throw new DatabaseConfigError(
-      'Environment variable "MONGODB_URI" still contains template placeholders (e.g. <username>, <password>, <cluster>). Replace it with the real connection string from MongoDB Atlas.'
+      `Environment variable "MONGODB_URI" still contains placeholder "${placeholder}". Remove the angle brackets and enter your actual password in Vercel.`
     );
   }
   if (!uri.startsWith("mongodb://") && !uri.startsWith("mongodb+srv://")) {
     throw new DatabaseConfigError(
-      'Environment variable "MONGODB_URI" must start with "mongodb://" or "mongodb+srv://".'
+      `Environment variable "MONGODB_URI" must start with "mongodb://" or "mongodb+srv://", but begins with "${uri.slice(0, 15)}...". Check for leading spaces or quotes in Vercel.`
     );
   }
   return uri;
