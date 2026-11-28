@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { PLANS, PlanId } from "@/lib/plans";
 import { getTemplateById } from "@/data/templates";
-import clientPromise from "@/lib/mongodb";
+import clientPromise, { DatabaseConfigError } from "@/lib/mongodb";
 
 export const dynamic = "force-dynamic";
 
@@ -204,7 +204,17 @@ export async function POST(request: Request) {
       });
     }
   } catch (error: any) {
+    // Full details go to server logs only; customers get a safe, generic message.
     console.error("Stripe Checkout Session error:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    const isConfigError = error instanceof DatabaseConfigError;
+    return NextResponse.json(
+      {
+        success: false,
+        error: isConfigError
+          ? "Le paiement est temporairement indisponible. Veuillez réessayer plus tard. (Payment is temporarily unavailable. Please try again later.)"
+          : "Impossible d'initialiser le paiement. Veuillez réessayer. (Unable to start checkout. Please try again.)",
+      },
+      { status: isConfigError ? 503 : 500 }
+    );
   }
 }

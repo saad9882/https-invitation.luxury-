@@ -61,6 +61,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ success: false, error: "Invitation not found or unpaid" }, { status: 404 });
   } catch (error: any) {
     console.error("Payment Verification Error:", error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Unable to verify the payment right now. Please refresh this page in a moment." },
+      { status: 500 }
+    );
   }
 }
