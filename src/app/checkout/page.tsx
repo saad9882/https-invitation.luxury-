@@ -21,32 +21,46 @@ function CheckoutContent() {
   const [customerName, setCustomerName] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Load customizer state on mount
+  // Load customizer state on mount safely
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const userStr = localStorage.getItem("luxury_invitation_user") || localStorage.getItem("awff_user");
-      const user = userStr ? JSON.parse(userStr) : { email: "guest@luxuryinvitation.co" };
-      if (user.email !== "guest@luxuryinvitation.co" && user.email !== "guest@awff.co") {
-        setUserEmail(user.email);
-      }
-
-      const savedDesign = localStorage.getItem("luxury_design_" + user.email) || localStorage.getItem("awff_design_" + user.email);
-      if (savedDesign) {
-        const parsed = JSON.parse(savedDesign);
-        setDesignData(parsed);
-        if (parsed.partner1 && parsed.partner2) {
-          setCustomerName(`${parsed.partner1} & ${parsed.partner2}`);
+    try {
+      if (typeof window !== "undefined") {
+        let user = { email: "guest@luxuryinvitation.co" };
+        const userStr = localStorage.getItem("luxury_invitation_user") || localStorage.getItem("awff_user");
+        if (userStr) {
+          try {
+            const parsedUser = JSON.parse(userStr);
+            if (parsedUser && typeof parsedUser === "object") {
+              user = parsedUser;
+            }
+          } catch {
+            user = { email: userStr };
+          }
         }
-      } else {
-        const fallbackDesign = localStorage.getItem("luxury_design_guest@luxuryinvitation.co") || localStorage.getItem("awff_design_guest@awff.co");
-        if (fallbackDesign) {
-          const parsed = JSON.parse(fallbackDesign);
-          setDesignData(parsed);
-          if (parsed.partner1 && parsed.partner2) {
-            setCustomerName(`${parsed.partner1} & ${parsed.partner2}`);
+        if (user.email && user.email !== "guest@luxuryinvitation.co" && user.email !== "guest@awff.co") {
+          setUserEmail(user.email);
+        }
+
+        const savedDesignStr = localStorage.getItem("luxury_design_" + user.email) || localStorage.getItem("awff_design_" + user.email);
+        const fallbackDesignStr = localStorage.getItem("luxury_design_guest@luxuryinvitation.co") || localStorage.getItem("awff_design_guest@awff.co");
+        const rawDesign = savedDesignStr || fallbackDesignStr;
+
+        if (rawDesign) {
+          try {
+            const parsed = JSON.parse(rawDesign);
+            if (parsed && typeof parsed === "object") {
+              setDesignData(parsed);
+              if (parsed.partner1 && parsed.partner2) {
+                setCustomerName(`${parsed.partner1} & ${parsed.partner2}`);
+              }
+            }
+          } catch (e) {
+            console.warn("Could not parse saved design:", e);
           }
         }
       }
+    } catch (err) {
+      console.warn("Error in checkout localStorage effect:", err);
     }
   }, []);
 
@@ -263,7 +277,7 @@ function CheckoutContent() {
                 </div>
                 <div className="flex justify-between text-[#7A7571]">
                   <span>Révisions :</span>
-                  <span>{planConfig.features.revisionRounds} sessions</span>
+                  <span>{planConfig?.features?.revisionRounds ?? 2} sessions</span>
                 </div>
               </div>
 
