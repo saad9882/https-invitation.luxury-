@@ -33,6 +33,13 @@ export async function GET() {
   return NextResponse.json({
     timestamp: new Date().toISOString(),
     status: mongoConnected ? "healthy" : "action_required",
+    vercel: {
+      env: process.env.VERCEL_ENV || "unknown",
+      url: process.env.VERCEL_URL || null,
+      projectProductionUrl: process.env.VERCEL_PROJECT_PRODUCTION_URL || null,
+      commitSha: process.env.VERCEL_GIT_COMMIT_SHA || null,
+      commitMessage: process.env.VERCEL_GIT_COMMIT_MESSAGE || null,
+    },
     mongodb: {
       isSet: Boolean(mongoUriRaw),
       startsWithValidProtocol: startsWithMongo,
