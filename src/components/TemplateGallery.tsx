@@ -1,18 +1,34 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import Link from "next/link";
+import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { Heart, Search } from "lucide-react";
 import {
   TEMPLATES,
   SAVE_THE_DATES,
   TemplateSummary,
   SaveTheDateTemplate,
 } from "@/data/templates";
-import { PLANS } from "@/lib/plans";
 import { useLanguage } from "@/lib/LanguageContext";
 
-type ViewMode = "carousel" | "grid" | "compact";
+type FilterCategory =
+  | "ALL"
+  | "CLASSIC"
+  | "FLORAL"
+  | "MINIMAL"
+  | "CULTURAL"
+  | "DESTINATION"
+  | "SAVE THE DATES";
+
+const FILTER_TABS: Array<{ id: FilterCategory; en: string; fr: string }> = [
+  { id: "ALL", en: "ALL", fr: "TOUS" },
+  { id: "CLASSIC", en: "CLASSIC", fr: "CLASSIQUE" },
+  { id: "FLORAL", en: "FLORAL", fr: "FLORAL" },
+  { id: "MINIMAL", en: "MINIMAL", fr: "ÉPURÉ" },
+  { id: "CULTURAL", en: "CULTURAL", fr: "CULTUREL" },
+  { id: "DESTINATION", en: "DESTINATION", fr: "DESTINATION" },
+  { id: "SAVE THE DATES", en: "SAVE THE DATES", fr: "SAVE THE DATES" },
+];
 
 interface TemplateGalleryProps {
   onSelectTemplate?: (demoUrl: string) => void;
@@ -21,429 +37,492 @@ interface TemplateGalleryProps {
 export function TemplateGallery({ onSelectTemplate }: TemplateGalleryProps = {}) {
   const router = useRouter();
   const { language } = useLanguage();
+  const isFr = language === "fr";
 
-  // Layout states for main templates & save the dates
-  const [viewMode, setViewMode] = useState<ViewMode>("carousel");
-  const [stdViewMode, setStdViewMode] = useState<ViewMode>("carousel");
+  const [activeFilter, setActiveFilter] = useState<FilterCategory>("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>([]);
 
-  // Carousel refs for scrolling
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const stdCarouselRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (ref: React.RefObject<HTMLDivElement>, direction: "left" | "right") => {
-    if (ref.current) {
-      const scrollAmount = ref.current.clientWidth * 0.75;
-      ref.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("luxury_template_favorites");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setFavorites(parsed);
+      }
+    } catch {
+      // Ignore storage errors
     }
+  }, []);
+
+  const toggleFavorite = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setFavorites((prev) => {
+      const next = prev.includes(id)
+        ? prev.filter((item) => item !== id)
+        : [...prev, id];
+      try {
+        localStorage.setItem("luxury_template_favorites", JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
   };
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredTemplates = useMemo(() => {
+    if (activeFilter === "SAVE THE DATES") return [];
+    return TEMPLATES.filter((tpl) => {
+      if (showFavoritesOnly && !favorites.includes(tpl.id)) return false;
+      if (activeFilter !== "ALL") {
+        const cat = tpl.category || "";
+        const catLabels = `${tpl.categoryLabelEn || ""} ${tpl.categoryLabelFr || ""}`.toUpperCase();
+        if (cat !== activeFilter && !catLabels.includes(activeFilter)) {
+          return false;
+        }
+      }
+      if (normalizedQuery) {
+        const haystack = [
+          tpl.name,
+          tpl.tag,
+          tpl.category,
+          tpl.categoryLabelEn,
+          tpl.categoryLabelFr,
+          tpl.description,
+          tpl.descriptionEn,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(normalizedQuery);
+      }
+      return true;
+    });
+  }, [activeFilter, normalizedQuery, showFavoritesOnly, favorites]);
+
+  const filteredSaveTheDates = useMemo(() => {
+    if (activeFilter !== "ALL" && activeFilter !== "SAVE THE DATES") {
+      return SAVE_THE_DATES.filter((item) => {
+        if (showFavoritesOnly && !favorites.includes(item.id)) return false;
+        if (item.category !== activeFilter) return false;
+        if (normalizedQuery) {
+          const haystack = [
+            item.name,
+            item.tag,
+            item.category,
+            item.description,
+            item.descriptionEn,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(normalizedQuery);
+        }
+        return true;
+      });
+    }
+    return SAVE_THE_DATES.filter((item) => {
+      if (showFavoritesOnly && !favorites.includes(item.id)) return false;
+      if (normalizedQuery) {
+        const haystack = [
+          item.name,
+          item.tag,
+          item.category,
+          item.description,
+          item.descriptionEn,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(normalizedQuery);
+      }
+      return true;
+    });
+  }, [activeFilter, normalizedQuery, showFavoritesOnly, favorites]);
+
+  const totalResults = filteredTemplates.length + filteredSaveTheDates.length;
+
   return (
-    <section className="bg-[#FAF7F2] py-16 px-4 sm:px-6 md:px-12 min-h-screen text-[#3E1F24] select-none">
+    <section
+      id="templates"
+      className="bg-white py-10 sm:py-14 px-5 sm:px-8 md:px-12 text-[#221D1C]"
+    >
       <div className="max-w-7xl mx-auto w-full">
-        {/* TOP BAR / BACK LINK */}
-        <div className="mb-6">
-          <Link
-            href="/pricing"
-            className="text-xs uppercase tracking-widest text-[#7D736A] hover:text-[#3E1F24] transition-colors font-medium"
+        {/* TOP HEADER */}
+        <div className="mb-8">
+          <h1
+            style={{ fontFamily: "var(--font-display)" }}
+            className="text-4xl sm:text-5xl md:text-[3.35rem] italic font-normal text-[#221D1C] tracking-tight leading-[1.08]"
           >
-            {language === "fr" ? "← Voir les tarifs" : "← View pricing plans"}
-          </Link>
+            {isFr ? "Faire-part de mariage numériques" : "Digital wedding invitations"}
+          </h1>
+          <p className="mt-3 text-sm text-[#7A7571] max-w-xl leading-relaxed">
+            {isFr
+              ? "Chaque modèle dispose d'une véritable démo interactive. Choisissez votre coup de cœur et notre atelier le compose autour de votre histoire."
+              : "Every design has a real live demo. Choose the one you love and a real designer composes it around your story, at the level of your plan."}
+          </p>
+          <p className="mt-2.5 text-xs font-medium text-[#5C2C35]">
+            {isFr ? "Chaque modèle à partir de 175€" : "Every design from €175"}
+          </p>
         </div>
 
-        {/* SECTION 1: MAIN WEDDING INVITATIONS HEADER */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
-          <div>
-            <h1
-              style={{ fontFamily: "var(--font-display)" }}
-              className="text-4xl sm:text-5xl font-serif font-normal text-[#3E1F24] tracking-tight"
-            >
-              {language === "fr" ? "Choisissez votre modèle" : "Choose your template"}
-            </h1>
-            <p className="text-sm font-sans tracking-wide text-[#7D736A] italic mt-1.5">
-              {language === "fr"
-                ? "Conçu avec soin pour faire la première impression parfaite."
-                : "Thoughtfully designed to make the perfect first impression."}
-            </p>
+        {/* FILTER TABS + FAVORITES PILL */}
+        <div className="border-y border-[#ECE7E0] py-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {FILTER_TABS.map((tab) => {
+              const isActive = activeFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveFilter(tab.id)}
+                  className={`px-3.5 py-2 rounded-[6px] text-[10px] font-semibold uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-[#5C2C35] text-white border-[#5C2C35]"
+                      : "bg-white text-[#5C2C35] border-[#DFD8CE] hover:border-[#5C2C35]/50"
+                  }`}
+                >
+                  {isFr ? tab.fr : tab.en}
+                </button>
+              );
+            })}
           </div>
 
-          {/* VIEW MODE TOGGLE SWITCH (Carousel / Grid / Compact) */}
-          <LayoutSwitcher
-            currentMode={viewMode}
-            onChangeMode={setViewMode}
-          />
+          <button
+            type="button"
+            onClick={() => setShowFavoritesOnly((v) => !v)}
+            className={`px-3.5 py-2 rounded-[8px] border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+              showFavoritesOnly
+                ? "bg-[#5C2C35] text-white border-[#5C2C35]"
+                : "bg-white text-[#221D1C] border-[#DFD8CE] hover:border-[#5C2C35]"
+            }`}
+            aria-label={isFr ? "Filtrer par favoris" : "Filter by favorites"}
+          >
+            <Heart
+              className={`w-3.5 h-3.5 ${
+                showFavoritesOnly ? "fill-white text-white" : "text-[#5C2C35]"
+              }`}
+            />
+            <span>{favorites.length}</span>
+          </button>
         </div>
 
-        {/* SECTION 1: MAIN WEDDING INVITATIONS CONTENT */}
-        <div className="relative mb-24">
-          {viewMode === "carousel" ? (
-            <div>
-              <div
-                ref={carouselRef}
-                className="flex gap-6 overflow-x-auto hide-scrollbar scroll-smooth pb-6 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0"
-              >
-                {TEMPLATES.map((tpl) => (
-                  <div key={tpl.id} className="min-w-[280px] sm:min-w-[330px] md:min-w-[350px] max-w-[360px] flex-shrink-0">
-                    <StandardTemplateCard
-                      tpl={tpl}
-                      onSelect={() => {
-                        if (onSelectTemplate && tpl.demoUrl) {
-                          onSelectTemplate(tpl.demoUrl);
-                        } else {
-                          router.push(`/templates/${tpl.id}`);
-                        }
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
-
-              {/* Carousel Nav Controls */}
-              <div className="flex justify-end gap-2 mt-3">
-                <button
-                  onClick={() => scroll(carouselRef, "left")}
-                  aria-label="Previous template"
-                  className="w-10 h-10 rounded-full bg-[#E5DFD6] hover:bg-[#DCD5C9] text-[#3E1F24] flex items-center justify-center transition-colors shadow-sm cursor-pointer"
-                >
-                  ‹
-                </button>
-                <button
-                  onClick={() => scroll(carouselRef, "right")}
-                  aria-label="Next template"
-                  className="w-10 h-10 rounded-full bg-[#E5DFD6] hover:bg-[#DCD5C9] text-[#3E1F24] flex items-center justify-center transition-colors shadow-sm cursor-pointer"
-                >
-                  ›
-                </button>
-              </div>
-            </div>
-          ) : viewMode === "grid" ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {TEMPLATES.map((tpl) => (
-                <StandardTemplateCard
-                  key={tpl.id}
-                  tpl={tpl}
-                  onSelect={() => {
-                    if (onSelectTemplate && tpl.demoUrl) {
-                      onSelectTemplate(tpl.demoUrl);
-                    } else {
-                      router.push(`/templates/${tpl.id}`);
-                    }
-                  }}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
-              {TEMPLATES.map((tpl) => (
-                <CompactTemplateCard
-                  key={tpl.id}
-                  tpl={tpl}
-                  onSelect={() => {
-                    if (onSelectTemplate && tpl.demoUrl) {
-                      onSelectTemplate(tpl.demoUrl);
-                    } else {
-                      router.push(`/templates/${tpl.id}`);
-                    }
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* SECTION 2: OUR SAVE THE DATES */}
-        <div className="pt-14 border-t border-[#D4C4B7]/40">
-          {/* Badge */}
-          <div className="mb-3">
-            <span className="text-[10px] uppercase tracking-widest font-bold bg-[#E6E1D8] text-[#3E1F24] px-3.5 py-1 rounded-full inline-flex items-center gap-1.5 shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#3E1F24]" />
-              PRODUIT INDÉPENDANT · SAVE THE DATE
-            </span>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-6">
-            <div>
-              <h2
-                style={{ fontFamily: "var(--font-display)" }}
-                className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#3E1F24] font-normal tracking-tight"
-              >
-                {language === "fr" ? "Nos Save the Dates." : "Our Save the Dates."}
-              </h2>
-              <p className="text-sm font-sans text-[#7D736A] italic mt-1">
-                {language === "fr"
-                  ? "Un aperçu élégant, conçu pour annoncer la date avant l'invitation complète."
-                  : "An elegant preview, designed to announce the date before the full invitation."}
-              </p>
-            </div>
-
-            {/* View switcher for Save the Dates */}
-            <LayoutSwitcher
-              currentMode={stdViewMode}
-              onChangeMode={setStdViewMode}
+        {/* SEARCH BAR & COUNT */}
+        <div className="mb-10">
+          <label
+            htmlFor="template-search-input"
+            className="block text-xs text-[#7A7571] mb-2"
+          >
+            {isFr
+              ? "Rechercher un modèle par nom ou style"
+              : "Search designs by name or style"}
+          </label>
+          <div className="w-full max-w-[320px] border border-[#DFD8CE] rounded-[10px] px-3.5 py-2.5 flex items-center gap-2.5 bg-white focus-within:border-[#5C2C35] transition-colors">
+            <Search className="w-4 h-4 text-[#7A7571] shrink-0" />
+            <input
+              id="template-search-input"
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={
+                isFr
+                  ? "ex. floral, château, moderne"
+                  : "e.g. Mediterranean, floral, editorial"
+              }
+              className="w-full bg-transparent text-xs text-[#221D1C] placeholder:text-[#9E968E] focus:outline-none border-0"
             />
           </div>
+          <p className="text-xs text-[#7A7571] mt-2">
+            {totalResults} {isFr ? "résultats" : "results"}
+          </p>
+        </div>
 
-          {/* Promotional Banner */}
-          <div className="mb-8">
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EFECE6] border border-[#E1DCD3] text-xs text-[#3E1F24] font-medium shadow-sm max-w-full">
-              <span>✦</span>
-              <span className="truncate">
-                {language === "fr"
-                  ? "Vous rêvez d'un Save the Date unique ? Nous le créons pour vous"
-                  : "Dreaming of a one-of-a-kind Save the Date? We craft it for you"}
+        {/* SECTION 1: DIGITAL INVITATION DESIGNS */}
+        {filteredTemplates.length > 0 && (
+          <div className="mb-16">
+            <div className="mb-7">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A7571] block">
+                {isFr ? "FAIRE-PART" : "INVITATIONS"}
               </span>
-              <span>—</span>
+              <h2
+                style={{ fontFamily: "var(--font-display)" }}
+                className="text-3xl sm:text-4xl italic font-normal text-[#221D1C] mt-1"
+              >
+                {filteredTemplates.length}{" "}
+                {isFr ? "modèles d'invitation" : "invitation designs"}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+              {filteredTemplates.map((tpl) => (
+                <InvitationGridCard
+                  key={tpl.id}
+                  tpl={tpl}
+                  isFr={isFr}
+                  isFavorite={favorites.includes(tpl.id)}
+                  onToggleFavorite={(e) => toggleFavorite(tpl.id, e)}
+                  onSelect={() => {
+                    if (onSelectTemplate && tpl.demoUrl) {
+                      onSelectTemplate(tpl.demoUrl);
+                    } else {
+                      router.push(`/templates/${tpl.id}`);
+                    }
+                  }}
+                />
+              ))}
             </div>
           </div>
+        )}
 
-          {/* SAVE THE DATES CONTENT */}
-          <div className="relative mb-16">
-            {stdViewMode === "carousel" ? (
-              <div>
-                <div
-                  ref={stdCarouselRef}
-                  className="flex gap-6 overflow-x-auto hide-scrollbar scroll-smooth pb-6 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0"
-                >
-                  {SAVE_THE_DATES.map((item) => (
-                    <div key={item.id} className="min-w-[260px] sm:min-w-[300px] max-w-[320px] flex-shrink-0">
-                      <SaveTheDateCard item={item} />
-                    </div>
-                  ))}
-                </div>
+        {/* SECTION 2: SAVE THE DATES */}
+        {filteredSaveTheDates.length > 0 && (
+          <div className="pt-12 border-t border-[#ECE7E0]">
+            <div className="mb-7">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A7571] block">
+                SAVE THE DATES
+              </span>
+              <h2
+                style={{ fontFamily: "var(--font-display)" }}
+                className="text-3xl sm:text-4xl italic font-normal text-[#221D1C] mt-1"
+              >
+                {filteredSaveTheDates.length}{" "}
+                {isFr ? "modèles Save the Date" : "Save the Date designs"}
+              </h2>
+            </div>
 
-                {/* Carousel Nav Controls */}
-                <div className="flex justify-end gap-2 mt-3">
-                  <button
-                    onClick={() => scroll(stdCarouselRef, "left")}
-                    aria-label="Previous Save the Date"
-                    className="w-10 h-10 rounded-full bg-[#E5DFD6] hover:bg-[#DCD5C9] text-[#3E1F24] flex items-center justify-center transition-colors shadow-sm cursor-pointer"
-                  >
-                    ‹
-                  </button>
-                  <button
-                    onClick={() => scroll(stdCarouselRef, "right")}
-                    aria-label="Next Save the Date"
-                    className="w-10 h-10 rounded-full bg-[#E5DFD6] hover:bg-[#DCD5C9] text-[#3E1F24] flex items-center justify-center transition-colors shadow-sm cursor-pointer"
-                  >
-                    ›
-                  </button>
-                </div>
-              </div>
-            ) : stdViewMode === "grid" ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {SAVE_THE_DATES.map((item) => (
-                  <SaveTheDateCard key={item.id} item={item} />
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {SAVE_THE_DATES.map((item) => (
-                  <SaveTheDateCard key={item.id} item={item} compact />
-                ))}
-              </div>
-            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+              {filteredSaveTheDates.map((item) => (
+                <SaveTheDateGridCard
+                  key={item.id}
+                  item={item}
+                  isFr={isFr}
+                  isFavorite={favorites.includes(item.id)}
+                  onToggleFavorite={(e) => toggleFavorite(item.id, e)}
+                  onSelect={() => router.push(`/templates/${item.id}`)}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* EMPTY STATE */}
+        {totalResults === 0 && (
+          <div className="py-16 text-center border border-[#ECE7E0] rounded-2xl bg-[#FAF8F5]">
+            <p
+              style={{ fontFamily: "var(--font-display)" }}
+              className="text-2xl italic text-[#221D1C] mb-2"
+            >
+              {isFr ? "Aucun modèle trouvé" : "No designs match your search"}
+            </p>
+            <p className="text-xs text-[#7A7571] mb-5">
+              {isFr
+                ? "Essayez un autre mot-clé ou réinitialisez les filtres."
+                : "Try another keyword or clear your active filters."}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveFilter("ALL");
+                setSearchQuery("");
+                setShowFavoritesOnly(false);
+              }}
+              className="bg-[#5C2C35] text-white px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest border-0 cursor-pointer"
+            >
+              {isFr ? "Réinitialiser" : "Reset filters"}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
 }
 
-{/* LAYOUT SWITCHER COMPONENT */}
-function LayoutSwitcher({
-  currentMode,
-  onChangeMode,
-}: {
-  currentMode: ViewMode;
-  onChangeMode: (mode: ViewMode) => void;
-}) {
-  return (
-    <div className="bg-[#E6E1D8] p-1 rounded-full flex items-center gap-1 shadow-inner border border-[#DCD5C9] self-start sm:self-auto">
-      <button
-        onClick={() => onChangeMode("carousel")}
-        className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
-          currentMode === "carousel"
-            ? "bg-[#3E1F24] text-white shadow"
-            : "text-[#3E1F24]/70 hover:text-[#3E1F24]"
-        }`}
-      >
-        <span className="text-[10px]">▮▮▮</span>
-        Carrousel
-      </button>
-      <button
-        onClick={() => onChangeMode("grid")}
-        className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
-          currentMode === "grid"
-            ? "bg-[#3E1F24] text-white shadow"
-            : "text-[#3E1F24]/70 hover:text-[#3E1F24]"
-        }`}
-      >
-        <span className="text-[10px]">⊞</span>
-        Grille
-      </button>
-      <button
-        onClick={() => onChangeMode("compact")}
-        className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
-          currentMode === "compact"
-            ? "bg-[#3E1F24] text-white shadow"
-            : "text-[#3E1F24]/70 hover:text-[#3E1F24]"
-        }`}
-      >
-        <span className="text-[10px]">⣿</span>
-        Compact
-      </button>
-    </div>
-  );
-}
-
-{/* EXACT MATCH WEDDING TEMPLATE CARD MATCHING TARGET REFERENCE */}
-function StandardTemplateCard({
+function InvitationGridCard({
   tpl,
+  isFr,
+  isFavorite,
+  onToggleFavorite,
   onSelect,
 }: {
   tpl: TemplateSummary;
+  isFr: boolean;
+  isFavorite: boolean;
+  onToggleFavorite: (e: React.MouseEvent) => void;
   onSelect: () => void;
 }) {
   const [phoneSrc, setPhoneSrc] = useState(tpl.phoneImage);
   const [envelopeSrc, setEnvelopeSrc] = useState(tpl.envelopeImage);
-  const plan = PLANS[tpl.tier];
+
+  const categoryText = isFr
+    ? tpl.categoryLabelFr || tpl.tag || "CLASSIQUE"
+    : tpl.categoryLabelEn || tpl.category || "CLASSIC";
+  const descText = isFr
+    ? tpl.description
+    : tpl.descriptionEn || tpl.description;
 
   return (
     <div className="flex flex-col w-full group">
-      <button
+      <div
+        role="button"
+        tabIndex={0}
         onClick={onSelect}
-        className="aspect-[0.98/1] bg-[#E5DFD6] w-full rounded-[2rem] relative overflow-hidden flex items-center justify-between p-4 sm:p-5 hover:shadow-lg transition-all duration-300 border border-transparent group-hover:border-[#D4C4B7]/60 cursor-pointer text-left select-none"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onSelect();
+          }
+        }}
+        className="aspect-[1.05/1] bg-[#E5DFD6] w-full rounded-[16px] relative overflow-hidden flex items-center justify-center p-4 sm:p-5 hover:shadow-md transition-all duration-300 cursor-pointer select-none"
       >
-        {/* Top-left Tag Badge */}
-        {tpl.tag && (
-          <span className="absolute top-4 left-4 z-30 text-[9px] uppercase tracking-wider font-bold bg-[#3E1F24] text-white px-3.5 py-1 rounded-full shadow-sm">
-            {tpl.tag}
+        {/* Top-left NEW badge */}
+        {tpl.isNew && (
+          <span className="absolute top-3.5 left-3.5 z-20 text-[9px] uppercase tracking-[0.14em] font-bold bg-[#5C2C35] text-white px-2.5 py-1 rounded-full shadow-xs">
+            NEW
           </span>
         )}
 
-        {/* SIDE-BY-SIDE MOCKUPS: PHONE (LEFT) & CARD/ENVELOPE (RIGHT) */}
-        <div className="w-full h-full flex items-center justify-center gap-3 pt-5 pb-2">
-          {/* PHONE MOCKUP (LEFT) */}
-          <div className="relative w-[47%] h-[90%] rounded-[1.6rem] bg-black p-[3.5px] shadow-md flex-shrink-0">
-            <div className="relative w-full h-full bg-white rounded-[1.4rem] overflow-hidden">
-              {/* Top Notch Dynamic Island */}
-              <div className="absolute top-[6px] left-1/2 -translate-x-1/2 w-[36%] h-[11px] bg-black rounded-full z-30" />
+        {/* Top-right Favorite Heart */}
+        <button
+          type="button"
+          onClick={onToggleFavorite}
+          aria-label={isFr ? "Ajouter aux favoris" : "Save to favorites"}
+          className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full flex items-center justify-center text-[#5C2C35] hover:bg-white/60 transition-colors bg-transparent border-0 cursor-pointer"
+        >
+          <Heart
+            className={`w-4 h-4 ${
+              isFavorite ? "fill-[#5C2C35] text-[#5C2C35]" : "text-[#4A3F3B]"
+            }`}
+          />
+        </button>
+
+        {/* SIDE-BY-SIDE MOCKUPS: PHONE (LEFT) & INVITATION CARD (RIGHT) */}
+        <div className="w-full h-full flex items-end justify-center gap-3 pt-4 pb-1">
+          {/* Phone Mockup (Left) */}
+          <div className="relative w-[41%] h-[82%] rounded-[1.25rem] bg-[#161413] p-[3px] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.3)] flex-shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5">
+            <div className="relative w-full h-full bg-white rounded-[1.08rem] overflow-hidden">
+              <div className="absolute top-[5px] left-1/2 -translate-x-1/2 w-[34%] h-[8px] bg-black rounded-full z-20" />
               <img
                 src={phoneSrc}
-                alt={`${tpl.name} Screen`}
+                alt={`${tpl.name} mobile screen`}
                 onError={() => setPhoneSrc(tpl.cardImage || "/image/wedding-hero.png")}
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
 
-          {/* CARD / ENVELOPE MOCKUP (RIGHT) */}
-          <div className="relative w-[47%] h-[90%] rounded-[1.4rem] bg-white shadow-sm overflow-hidden flex-shrink-0 border border-black/5">
+          {/* Flat Invitation Card (Right) */}
+          <div className="relative w-[44%] h-[88%] rounded-[0.85rem] bg-white shadow-[0_12px_24px_-8px_rgba(0,0,0,0.2)] overflow-hidden flex-shrink-0 border border-black/5 transition-transform duration-300 group-hover:-translate-y-0.5">
             <img
               src={envelopeSrc}
-              alt={`${tpl.name} Envelope`}
-              onError={() => setEnvelopeSrc(tpl.cardImage || "/image/luxury_envelope_bg.png")}
+              alt={`${tpl.name} invitation card`}
+              onError={() =>
+                setEnvelopeSrc(tpl.cardImage || "/image/luxury_envelope_bg.png")
+              }
               className="w-full h-full object-cover"
             />
           </div>
         </div>
-
-        {/* Bottom-Right Pill Button */}
-        <div className="absolute bottom-4 right-4 z-30 bg-[#FDFBF7] text-[#3E1F24] px-4 py-1.5 rounded-full text-xs font-medium shadow-sm hover:bg-white transition-colors border border-white/60">
-          <span>Commander, dès {plan ? plan.price : 175}€</span>
-        </div>
-      </button>
-
-      {/* CAPTION & DESCRIPTION BELOW CARD */}
-      <div className="mt-3.5 px-1">
-        <p className="text-sm font-serif leading-relaxed text-[#7D736A]">
-          <strong className="font-semibold text-[#3E1F24]">{tpl.name}. </strong>
-          {tpl.description || "A period invitation designed with meticulous details for a fairytale wedding."}
-        </p>
       </div>
+
+      {/* CAPTION BELOW CARD (Matches Screenshots 1 & 2) */}
+      <button
+        type="button"
+        onClick={onSelect}
+        className="mt-3 text-left bg-transparent border-0 p-0 cursor-pointer"
+      >
+        <h3
+          style={{ fontFamily: "var(--font-display)" }}
+          className="text-[17px] italic font-normal text-[#221D1C] group-hover:text-[#5C2C35] transition-colors leading-snug"
+        >
+          {tpl.name}
+        </h3>
+        <span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-[#7A7571] mt-0.5">
+          {categoryText}
+        </span>
+        <p className="text-xs text-[#7A7571] leading-relaxed mt-1 line-clamp-2">
+          {descText}
+        </p>
+      </button>
     </div>
   );
 }
 
-{/* COMPACT CARD OPTION */}
-function CompactTemplateCard({
-  tpl,
+function SaveTheDateGridCard({
+  item,
+  isFr,
+  isFavorite,
+  onToggleFavorite,
   onSelect,
 }: {
-  tpl: TemplateSummary;
+  item: SaveTheDateTemplate;
+  isFr: boolean;
+  isFavorite: boolean;
+  onToggleFavorite: (e: React.MouseEvent) => void;
   onSelect: () => void;
 }) {
-  const [phoneSrc, setPhoneSrc] = useState(tpl.phoneImage);
-
-  return (
-    <button
-      onClick={onSelect}
-      className="flex flex-col w-full text-left bg-[#E5DFD6] hover:bg-[#DDD7CC] p-3 rounded-[1.5rem] transition-all cursor-pointer border border-transparent hover:border-[#D4C4B7]/60 group"
-    >
-      <div className="aspect-[3/4] w-full bg-white rounded-[1rem] overflow-hidden relative shadow-sm mb-2">
-        <img
-          src={phoneSrc}
-          alt={tpl.name}
-          onError={() => setPhoneSrc(tpl.cardImage || "/image/wedding-hero.png")}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-        />
-      </div>
-      <h4 className="text-xs font-semibold text-[#3E1F24] truncate">{tpl.name}</h4>
-      <span className="text-[10px] text-[#7D736A] uppercase tracking-wider mt-0.5">
-        Dès 175€
-      </span>
-    </button>
-  );
-}
-
-{/* SAVE THE DATE CARD COMPONENT */}
-function SaveTheDateCard({
-  item,
-  compact = false,
-}: {
-  item: SaveTheDateTemplate;
-  compact?: boolean;
-}) {
-  const router = useRouter();
   const [imgSrc, setImgSrc] = useState(item.phoneImage);
+  const descText = isFr
+    ? item.description
+    : item.descriptionEn || item.description;
 
   return (
     <div className="flex flex-col w-full group">
-      <button
-        onClick={() => router.push(`/templates/${item.id}`)}
-        className={`${
-          compact ? "aspect-[3/4] p-3" : "aspect-[0.98/1] p-5"
-        } bg-[#E5DFD6] w-full rounded-[2rem] relative overflow-hidden flex items-center justify-center hover:shadow-lg transition-all duration-300 border border-transparent group-hover:border-[#D4C4B7]/60 cursor-pointer`}
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={onSelect}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onSelect();
+          }
+        }}
+        className="aspect-[1.05/1] bg-[#E5DFD6] w-full rounded-[16px] relative overflow-hidden flex items-center justify-center p-5 hover:shadow-md transition-all duration-300 cursor-pointer select-none"
       >
-        {item.tag && (
-          <span className="absolute top-4 left-4 z-30 text-[9px] uppercase tracking-wider font-bold bg-[#3E1F24] text-white px-3.5 py-1 rounded-full shadow-sm">
-            {item.tag}
-          </span>
-        )}
+        <button
+          type="button"
+          onClick={onToggleFavorite}
+          aria-label={isFr ? "Ajouter aux favoris" : "Save to favorites"}
+          className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full flex items-center justify-center text-[#5C2C35] hover:bg-white/60 transition-colors bg-transparent border-0 cursor-pointer"
+        >
+          <Heart
+            className={`w-4 h-4 ${
+              isFavorite ? "fill-[#5C2C35] text-[#5C2C35]" : "text-[#4A3F3B]"
+            }`}
+          />
+        </button>
 
-        {/* Tall Single Preview (Matching Reference Image) */}
-        <div className="relative w-[50%] h-[90%] rounded-[1.4rem] bg-white shadow-sm overflow-hidden border border-black/5">
+        <div className="relative w-[52%] h-[90%] rounded-[0.95rem] bg-white shadow-[0_14px_28px_-8px_rgba(0,0,0,0.22)] overflow-hidden border border-black/5 transition-transform duration-300 group-hover:-translate-y-0.5">
           <img
             src={imgSrc}
             alt={item.name}
-            onError={() => setImgSrc("/demos/maison-doree/sda.jpg")}
+            onError={() => setImgSrc("/image/wedding-hero.png")}
             className="w-full h-full object-cover"
           />
         </div>
-
-        <div className="absolute bottom-4 right-4 z-30 bg-[#FDFBF7] text-[#3E1F24] px-4 py-1.5 rounded-full text-xs font-medium shadow-sm hover:bg-white transition-colors border border-white/60">
-          <span>Commander, dès {item.price}€</span>
-        </div>
-      </button>
-
-      <div className="mt-3.5 px-1">
-        <p className="text-sm font-serif leading-relaxed text-[#7D736A]">
-          <strong className="font-semibold text-[#3E1F24]">{item.name}. </strong>
-          {item.description}
-        </p>
       </div>
+
+      <button
+        type="button"
+        onClick={onSelect}
+        className="mt-3 text-left bg-transparent border-0 p-0 cursor-pointer"
+      >
+        <h3
+          style={{ fontFamily: "var(--font-display)" }}
+          className="text-[17px] italic font-normal text-[#221D1C] group-hover:text-[#5C2C35] transition-colors leading-snug"
+        >
+          {item.name}
+        </h3>
+        <span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-[#7A7571] mt-0.5">
+          SAVE THE DATE &middot; €{item.price}
+        </span>
+        <p className="text-xs text-[#7A7571] leading-relaxed mt-1 line-clamp-2">
+          {descText}
+        </p>
+      </button>
     </div>
   );
 }

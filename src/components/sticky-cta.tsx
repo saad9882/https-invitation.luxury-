@@ -31,8 +31,13 @@ export function StickyCTA() {
     router.push("/templates"); // Redirect to templates first
   };
 
-  // Hide on customizer page to avoid overlapping controls
-  if (pathname === "/design") return null;
+  // Hide on customizer, pricing, and template detail pages to avoid overlapping controls
+  if (
+    pathname === "/design" ||
+    pathname?.startsWith("/pricing") ||
+    pathname?.startsWith("/templates/")
+  )
+    return null;
 
   return (
     <>

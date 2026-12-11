@@ -6,7 +6,7 @@ export default function TemplatesPage() {
   return (
     <>
       <Navbar />
-      <div className="pt-20 bg-[#EBE7E0] min-h-screen">
+      <div className="pt-28 sm:pt-32 bg-white min-h-screen">
         <TemplateGallery />
       </div>
       <Footer />
