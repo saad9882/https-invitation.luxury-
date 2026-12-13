@@ -27,6 +27,46 @@ const NAME_POOLS: Record<string, { partner1: string[]; partner2: string[]; venue
     partner2: ["Ethan", "Noah", "Liam", "Lucas", "Oliver", "Alexander"],
     venues: ["The Glasshouse, New York", "Aman Venice Garden, Italy", "Botanical Conservatory", "Modern Loft Rooftop"],
   },
+  "imperial-winter": {
+    partner1: ["Lucía", "Elena", "Beatriz", "Carmen", "Sofía"],
+    partner2: ["Felipe", "Mateo", "Carlos", "Javier", "Gabriel"],
+    venues: ["Palacio de Liria, Madrid", "Belmond Reid's Palace", "Château de Fontainebleau"],
+  },
+  "chateau-winter": {
+    partner1: ["Clara", "Camille", "Léa", "Joséphine", "Margaux"],
+    partner2: ["Nour", "Antoine", "Henri", "Louis", "Raphaël"],
+    venues: ["Château de Vaux-le-Vicomte", "Domaine des Étangs, France", "Villa Ephrussi"],
+  },
+  "starlight-noel": {
+    partner1: ["Camila", "Victoria", "Charlotte", "Grace", "Audrey"],
+    partner2: ["James", "William", "Oliver", "Theodore", "Henry"],
+    venues: ["The Plaza Hotel, New York", "Claridge's Ballroom, London", "The Ritz Paris"],
+  },
+  "london-carousel": {
+    partner1: ["Sophia", "Eleanor", "Amelia", "Charlotte", "Florence"],
+    partner2: ["Tom", "Arthur", "George", "Sebastian", "Edward"],
+    venues: ["Kew Gardens Conservatory, London", "Somerset House", "Spencer House, Mayfair"],
+  },
+  "orangerie-3d": {
+    partner1: ["Chloé", "Céline", "Élodie", "Apolline", "Juliette"],
+    partner2: ["Henri", "Théophile", "Gaspard", "Maxime", "Sébastien"],
+    venues: ["Orangerie du Château de Versailles", "Jardin des Tuileries, Paris", "Pavillon Vendôme"],
+  },
+  "jardin-3d": {
+    partner1: ["Ava", "Iris", "Clémence", "Rose", "Louise"],
+    partner2: ["Noah", "Julien", "Félix", "Léon", "Martin"],
+    venues: ["Pavillon de la Reine, Paris", "Villa d'Este, Lake Como", "Orangerie Ephrussi"],
+  },
+  "palais-3d": {
+    partner1: ["Yasmine", "Soraya", "Inès", "Lina", "Nadia"],
+    partner2: ["Zayd", "Adam", "Rayan", "Sami", "Idris"],
+    venues: ["La Mamounia, Marrakech", "Royal Mansour", "Palais Namaskar"],
+  },
+  "chateau-3d": {
+    partner1: ["Amélie", "Margot", "Victoire", "Blanche", "Héloïse"],
+    partner2: ["Pierre", "Bastien", "Victor", "Charles", "Augustin"],
+    venues: ["Château de Chantilly", "Château de Chambord", "Domaine de Chanteloup"],
+  },
 };
 
 const DATES_POOL = [

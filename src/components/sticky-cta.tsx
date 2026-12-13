@@ -44,21 +44,22 @@ export function StickyCTA() {
       <AnimatePresence>
         {isVisible && (
           <motion.div
-            initial={{ opacity: 0, y: 50, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, x: "-50%" }}
-            exit={{ opacity: 0, y: 50, x: "-50%" }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-auto px-4 max-w-full"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="fixed bottom-5 right-5 z-40 max-w-[calc(100vw-2.5rem)]"
           >
             <button
               onClick={handleStartDesigning}
-              className="bg-[#5C2C35]/95 backdrop-blur-sm hover:bg-[#4A2229] hover:scale-102 text-white px-8 py-4 rounded-full font-sans text-xs tracking-widest uppercase transition-all shadow-2xl flex items-center gap-2 border-0 cursor-pointer whitespace-nowrap"
+              className="bg-white/95 backdrop-blur-md hover:bg-white text-[#2A2224] px-5 py-3 rounded-full font-sans text-xs transition-all shadow-[0_12px_32px_rgba(32,18,22,0.14)] border border-[#E5DDD4] flex items-center gap-4 cursor-pointer whitespace-nowrap"
             >
-              {language === "fr" ? (
-                <>Créer mon invitation &middot; Commencer ici à partir de 150&euro; &rarr;</>
-              ) : (
-                <>Create my invitation &middot; Start here from 150&euro; &rarr;</>
-              )}
+              <span className="hidden sm:inline text-[12px] text-[#6E6460] font-normal">
+                {language === "fr" ? "Votre faire-part, conçu à la main" : "Your invitation, designed by hand"}
+              </span>
+              <span className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#5C1E2B]">
+                {language === "fr" ? "CRÉER MON INVITATION" : "START MY INVITATION"}
+              </span>
             </button>
           </motion.div>
         )}

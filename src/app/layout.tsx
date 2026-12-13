@@ -4,9 +4,9 @@ import { playfairDisplay, cormorantGaramond, inter } from "@/lib/fonts";
 import { Layout, FixedPlugin, StickyCTA } from "@/components";
 
 export const metadata: Metadata = {
-  title: "LUXURY Invitation | Faire-part de Mariage Numérique Haut de Gamme",
+  title: "THE DIGITAL YES | Bespoke Digital Wedding Invitations & Save the Dates",
   description:
-    "Créez des faire-part de mariage numériques interactifs d'exception avec animations fluides et suivi RSVP intégré.",
+    "Premium digital wedding invitations crafted by a real designer. Animated, with RSVP and guest answers in one place.",
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${playfairDisplay.variable} ${cormorantGaramond.variable} ${inter.variable}`}>
+    <html lang="en" className={`${playfairDisplay.variable} ${cormorantGaramond.variable} ${inter.variable}`}>
       <head>
         <script
           defer

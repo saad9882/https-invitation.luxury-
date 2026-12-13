@@ -13,7 +13,7 @@ interface LanguageContextProps {
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("fr"); // Defaulting to French ('fr')
+  const [language, setLanguageState] = useState<Language>("en");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -46,7 +46,7 @@ export function useLanguage() {
   const context = useContext(LanguageContext);
   if (!context) {
     return {
-      language: "fr" as Language,
+      language: "en" as Language,
       toggleLanguage: () => {},
       setLanguage: () => {},
     };

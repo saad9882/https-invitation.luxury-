@@ -1,358 +1,352 @@
 "use client";
 
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import React, { useState, useRef } from "react";
-import { LimitModal } from "@/components";
-import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Layers,
+  Smartphone,
+} from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import { InteractiveSnowfall } from "@/components/InteractiveSnowfall";
+import { RealisticIPhone } from "@/components/RealisticIPhone";
+import { TEMPLATES } from "@/data/templates";
+import { TemplatePhoneArt } from "@/components/TemplateCardArt";
 
 interface HeroProps {
   activeDemoUrl?: string;
 }
 
-function Hero({ activeDemoUrl }: HeroProps) {
-  const [showLimitModal, setShowLimitModal] = useState(false);
-  const [isInteractive, setIsInteractive] = useState(false);
-  const router = useRouter();
-  const { language } = useLanguage();
+const EXPLORABLE_TEMPLATES = TEMPLATES.slice(0, 6);
 
-  React.useEffect(() => {
+export function Hero({ activeDemoUrl }: HeroProps) {
+  const { language } = useLanguage();
+  const isFr = language === "fr";
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [viewMode, setViewMode] = useState<"live" | "cover">("live");
+  const [overrideDemoUrl, setOverrideDemoUrl] = useState<string | null>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
     if (activeDemoUrl) {
-      setIsInteractive(true);
+      setOverrideDemoUrl(activeDemoUrl);
+      setViewMode("live");
     }
   }, [activeDemoUrl]);
 
-  // --- interactive tilt for the phone ---
-  const phoneRef = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
+  const currentTemplate = EXPLORABLE_TEMPLATES[activeIndex] || EXPLORABLE_TEMPLATES[0];
+  const currentIframeSrc = `${overrideDemoUrl || currentTemplate.demoUrl || "/demos/template_3/index.html"}?preview=1`;
 
-  const springConfig = { stiffness: 150, damping: 20, mass: 0.5 };
-  const smoothX = useSpring(mouseX, springConfig);
-  const smoothY = useSpring(mouseY, springConfig);
-
-  const rotateX = useTransform(smoothY, [0, 1], [10, -10]);
-  const rotateY = useTransform(smoothX, [0, 1], [-10, 10]);
-  const glareX = useTransform(smoothX, [0, 1], ["0%", "100%"]);
-  const glareY = useTransform(smoothY, [0, 1], ["0%", "100%"]);
-
-  const glareBg = useTransform(
-    [glareX, glareY],
-    ([gx, gy]) =>
-      `radial-gradient(circle at ${gx} ${gy}, rgba(255,255,255,0.55), transparent 45%)`
-  );
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isInteractive) return;
-    const rect = phoneRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    mouseX.set((e.clientX - rect.left) / rect.width);
-    mouseY.set((e.clientY - rect.top) / rect.height);
+  const goPrev = () => {
+    setOverrideDemoUrl(null);
+    setActiveIndex((prev) => (prev - 1 + EXPLORABLE_TEMPLATES.length) % EXPLORABLE_TEMPLATES.length);
   };
 
-  const handlePointerLeave = () => {
-    mouseX.set(0.5);
-    mouseY.set(0.5);
+  const goNext = () => {
+    setOverrideDemoUrl(null);
+    setActiveIndex((prev) => (prev + 1) % EXPLORABLE_TEMPLATES.length);
+  };
+
+  const handleSelectIndex = (idx: number) => {
+    setOverrideDemoUrl(null);
+    setActiveIndex(idx);
+    setViewMode("live");
   };
 
   const handleIframeLoad = () => {
-    const iframe = document.getElementById("hero-template-iframe") as HTMLIFrameElement | null;
-    if (iframe && iframe.contentDocument) {
-      const style = iframe.contentDocument.createElement("style");
-      style.textContent = `
-        ::-webkit-scrollbar {
-          display: none !important;
-        }
-        html, body {
-          scrollbar-width: none !important;
-          -ms-overflow-style: none !important;
-        }
-      `;
-      iframe.contentDocument.head.appendChild(style);
+    try {
+      const iframe = document.getElementById("hero-template-iframe") as HTMLIFrameElement | null;
+      if (iframe && iframe.contentDocument) {
+        const style = iframe.contentDocument.createElement("style");
+        style.textContent = `
+          ::-webkit-scrollbar { display: none !important; }
+          html, body { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+        `;
+        iframe.contentDocument.head.appendChild(style);
+      }
+    } catch {
+      // Cross-origin safeguard
     }
   };
 
-  const handleStartDesigning = (e: React.MouseEvent) => {
-    e.preventDefault();
-    router.push("/templates"); // Direct to /templates gallery so they pick a template style
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   return (
     <section
-      className="relative min-h-screen w-full flex items-center bg-[#F4F0E8] overflow-hidden"
+      className="relative min-h-[86vh] lg:min-h-[780px] w-full flex items-center overflow-hidden pt-[66px]"
       style={{
-        backgroundImage: "url('/image/luxury_envelope_bg.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
+        background:
+          "radial-gradient(ellipse at 68% 45%, #752535 0%, #611E2B 48%, #4F1521 82%, #41101B 100%)",
       }}
     >
-      {/* Ambient background warmth/tint */}
-      <div className="pointer-events-none absolute inset-0 bg-white/20" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,255,255,0.4),transparent_60%)]" />
+      {/* Interactive Cursor-Responsive Snowfall */}
+      <InteractiveSnowfall className="z-10" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-16 pt-36 pb-20 flex flex-col md:flex-row items-center justify-between gap-12 text-left">
-        {/* LEFT COLUMN: Content */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex-1 max-w-xl flex flex-col items-start gap-5"
-        >
-          {/* Rating Badge */}
-          <div className="flex items-center gap-1.5 bg-[#FBF9F6]/90 border border-[#D4C4B7]/40 px-3.5 py-1.5 rounded-full text-[10px] font-sans font-bold tracking-wider text-[#5C2C35] shadow-sm select-none">
-            <span className="text-[#C9A56B]">★</span>
-            <span>{language === "fr" ? "4.9 · Choisi par plus de 2 000 couples" : "4.9 · Chosen by +2,000 couples"}</span>
-          </div>
-
-          {/* Heading */}
-          <h1
-            style={{ fontFamily: "var(--font-display)" }}
-            className="text-4xl sm:text-5xl md:text-6xl text-[#5C2C35] leading-[1.1] font-normal tracking-normal"
-          >
-            {language === "fr" ? "Nous créons l'invitation de mariage numérique de vos rêves" : "We create your dream digital wedding invitation"}
-          </h1>
-
-          {/* Subheading */}
-          <p
-            style={{ fontFamily: "var(--font-sans)" }}
-            className="text-[10px] sm:text-xs tracking-widest text-[#8a5a45] uppercase font-bold"
-          >
-            {language === "fr" 
-              ? "LA PREMIÈRE IMPRESSION DE VOTRE MARIAGE, CONÇUE À LA MAIN PAR NOTRE ATELIER" 
-              : "THE FIRST IMPRESSION OF YOUR WEDDING, HAND DESIGNED BY OUR ATELIER"}
-          </p>
-
-          {/* CTA & Price */}
-          <div className="flex flex-col gap-3 w-full sm:w-auto mt-2">
-            <button
-              onClick={handleStartDesigning}
-              style={{ fontFamily: "var(--font-sans)" }}
-              className="magic-button group relative isolate overflow-hidden rounded-full px-9 py-4 font-bold text-xs tracking-widest uppercase text-[#3a2216] transition-transform duration-300 hover:scale-[1.04] active:scale-[0.97] cursor-pointer border-0 w-full sm:w-auto"
-            >
-              {/* Rotating gold conic glow */}
-              <span className="magic-glow absolute -inset-[2px] rounded-full opacity-90 group-hover:opacity-100" />
-              {/* Base gold-foil gradient */}
-              <span className="magic-shimmer absolute inset-[2px] rounded-full" />
-              {/* Content */}
-              <span className="relative z-10 flex items-center justify-center gap-2">
-                <Sparkles className="w-4 h-4 shrink-0 animate-pulse" />
-                {language === "fr" ? "Créer mon invitation" : "Create my invitation"}
-                <Sparkles className="w-3 h-3 shrink-0 animate-pulse [animation-delay:0.4s]" />
-              </span>
-              {/* Sparkle burst on hover */}
-              <span className="magic-sparkles pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100" />
-            </button>
-            
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-1">
-              <Link
-                href="/templates"
-                style={{ fontFamily: "var(--font-sans)" }}
-                className="text-[10px] tracking-widest font-bold uppercase text-[#5C2C35] hover:text-[#C9A56B] transition-colors"
-              >
-                {language === "fr" ? "Voir les modèles" : "View templates"}
-              </Link>
-              <span className="text-[10px] text-[#7A7571] font-sans">
-                {language === "fr" 
-                  ? "À partir de 150€ · sans engagement jusqu'au paiement" 
-                  : "From 150€ · no commitment until payment"}
-              </span>
-            </div>
-          </div>
-
-          {/* Partner / Coming soon logo */}
-          <div className="mt-8 pt-6 border-t border-[#D4C4B7]/40 w-full flex flex-col items-start gap-2">
-            <span className="text-[8px] tracking-widest text-[#7A7571] uppercase font-bold">
-              {language === "fr" ? "Bientôt dans" : "Coming soon in"}
-            </span>
-            <span style={{ fontFamily: "var(--font-display)" }} className="text-xl italic text-[#5C2C35]/60 font-semibold font-serif">
-              VOGUE <span className="text-xs tracking-wider uppercase font-sans font-bold pl-1 text-[#7A7571]/60">Wedding Guide</span>
-            </span>
-          </div>
-        </motion.div>
-
-        {/* RIGHT COLUMN: Interactive iPhone Mockup */}
-        <motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-          className="relative z-10 flex-shrink-0 flex justify-center items-center"
-          style={{ perspective: 1200 }}
-        >
-          <motion.div
-            ref={phoneRef}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={() => {
-              handlePointerLeave();
-              setIsInteractive(false);
-            }}
-            style={{ rotateX: isInteractive ? 0 : rotateX, rotateY: isInteractive ? 0 : rotateY, transformStyle: "preserve-3d" }}
-            className="relative w-[230px] h-[470px] xs:w-[250px] xs:h-[510px] sm:w-[270px] sm:h-[550px] md:w-[290px] md:h-[590px] transition-all duration-300"
-          >
-            {/* Drop shadow that reacts to tilt */}
-            <div className="absolute -inset-x-6 -bottom-8 h-16 bg-[#5C2C35]/20 blur-2xl rounded-full" />
-
-            {/* Titanium frame */}
-            <div
-              className="absolute inset-0 rounded-[3.1rem] p-[3px] shadow-2xl"
-              style={{
-                background:
-                  "linear-gradient(155deg, #b7a081 0%, #8a7458 22%, #5f4d38 45%, #8a7458 68%, #372c20 100%)",
-              }}
-            >
-              {/* Brushed metal edge highlight */}
-              <div className="absolute inset-0 rounded-[3.1rem] pointer-events-none [box-shadow:inset_0_0_0_1px_rgba(255,255,255,0.25),inset_0_1px_2px_rgba(255,255,255,0.4)]" />
-
-              {/* Action button (mute switch) */}
-              <div className="absolute -left-[3px] top-[86px] w-[3px] h-9 rounded-l-sm bg-gradient-to-b from-[#8a7458] via-[#4a3c2b] to-[#8a7458] shadow-sm" />
-              {/* Volume up */}
-              <div className="absolute -left-[3px] top-[130px] w-[3px] h-12 rounded-l-sm bg-gradient-to-b from-[#8a7458] via-[#4a3c2b] to-[#8a7458] shadow-sm" />
-              {/* Volume down */}
-              <div className="absolute -left-[3px] top-[178px] w-[3px] h-12 rounded-l-sm bg-gradient-to-b from-[#8a7458] via-[#4a3c2b] to-[#8a7458] shadow-sm" />
-              {/* Power button */}
-              <div className="absolute -right-[3px] top-[140px] w-[3px] h-16 rounded-r-sm bg-gradient-to-b from-[#8a7458] via-[#4a3c2b] to-[#8a7458] shadow-sm" />
-
-              {/* Inner black bezel */}
-              <div className="relative w-full h-full rounded-[2.9rem] bg-black p-[7px]">
-                {/* Screen */}
-                <div className="relative w-full h-full bg-white rounded-[2.5rem] overflow-hidden">
-                  {/* Dynamic Island */}
-                  <div className="absolute top-[10px] left-1/2 -translate-x-1/2 w-[86px] h-[24px] bg-black rounded-full z-50 flex items-center justify-end pr-2">
-                    <div className="w-[7px] h-[7px] rounded-full bg-[#1a1a1a] ring-1 ring-[#2a2a2a]" />
-                  </div>
-
-                  {/* Screen content - live template preview */}
-                  <iframe
-                    id="hero-template-iframe"
-                    onLoad={handleIframeLoad}
-                    src={`${activeDemoUrl || "/demos/template_3/index.html"}?preview=1`}
-                    className={`w-full h-full border-0 select-none transition-all duration-200 ${
-                      isInteractive ? "pointer-events-auto" : "pointer-events-none"
-                    }`}
-                    title="Featured Template Live Preview"
-                  />
-
-                  {/* Transparent interaction overlay for scrolling and clicking */}
-                  {!isInteractive && (
-                    <div
-                      className="absolute inset-0 z-30 cursor-pointer"
-                      onClick={() => setIsInteractive(true)}
-                      onWheel={(e) => {
-                        const iframe = document.getElementById("hero-template-iframe") as HTMLIFrameElement | null;
-                        if (iframe && iframe.contentWindow) {
-                          iframe.contentWindow.scrollBy({
-                            top: e.deltaY,
-                            behavior: "auto",
-                          });
-                        }
-                      }}
-                    />
-                  )}
-
-                  {/* Visual hint tag for interaction */}
-                  {!isInteractive && (
-                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-[#5C2C35]/90 text-white text-[9px] font-sans font-bold tracking-widest uppercase px-3 py-1.5 rounded-full shadow-lg z-40 pointer-events-none animate-bounce">
-                      {language === "fr" ? "Défiler / Cliquer" : "Scroll / Click to view"}
-                    </div>
-                  )}
-
-                  {/* Glass glare that follows the cursor */}
-                  {!isInteractive && (
-                    <motion.div
-                      className="pointer-events-none absolute inset-0 mix-blend-overlay"
-                      style={{ background: glareBg }}
-                    />
-                  )}
-                  {/* Subtle permanent screen sheen */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-white/15" />
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      </div>
-
-      {/* Security Limit Modal */}
-      <LimitModal
-        isOpen={showLimitModal}
-        onClose={() => setShowLimitModal(false)}
-        onGoToDesign={() => {
-          setShowLimitModal(false);
-          router.push("/templates");
-        }}
+      {/* Subtle Ambient Glow behind iPhone */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[10%] top-[20%] w-[440px] h-[440px] rounded-full bg-[#9D4052]/20 blur-[110px] z-[1]"
       />
 
-      <style jsx>{`
-        .magic-glow {
-          background: conic-gradient(
-            from 0deg,
-            #c9a56b,
-            #f4e2b8,
-            #5c2c35,
-            #c9a56b
-          );
-          filter: blur(6px);
-          animation: spin 4s linear infinite;
-        }
-        .magic-shimmer {
-          background: linear-gradient(
-            110deg,
-            #d9b978 0%,
-            #f6e7bf 25%,
-            #c9a56b 50%,
-            #f6e7bf 75%,
-            #d9b978 100%
-          );
-          background-size: 220% 100%;
-          animation: shimmer 3.5s ease-in-out infinite;
-        }
-        .magic-sparkles {
-          background-image: radial-gradient(
-              circle,
-              rgba(255, 255, 255, 0.9) 1px,
-              transparent 1.5px
-            ),
-            radial-gradient(circle, rgba(255, 255, 255, 0.8) 1px, transparent 1.5px),
-            radial-gradient(circle, rgba(255, 255, 255, 0.9) 1px, transparent 1.5px);
-          background-size: 40px 40px, 60px 60px, 30px 30px;
-          background-position: 10% 20%, 70% 60%, 40% 80%;
-          animation: twinkle 1.6s ease-in-out infinite;
-        }
-        @keyframes spin {
-          to {
-            transform: rotate(360deg);
-          }
-        }
-        @keyframes shimmer {
-          0% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-          100% {
-            background-position: 0% 50%;
-          }
-        }
-        @keyframes twinkle {
-          0%,
-          100% {
-            opacity: 0.2;
-          }
-          50% {
-            opacity: 0.9;
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .magic-glow,
-          .magic-shimmer,
-          .magic-sparkles {
-            animation: none;
-          }
-        }
-      `}</style>
+      <div className="relative z-20 w-full max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8">
+        {/* LEFT COLUMN: Clean Editorial Headline & CTA (Social Stats Removed) */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: "easeOut" }}
+          className="lg:col-span-6 flex flex-col items-start text-left max-w-[540px]"
+        >
+          {/* Rating Row */}
+          <div className="flex items-center gap-2.5 text-[12.5px] text-white/90">
+            <span className="flex items-center gap-0.5 text-[#E8AF82] tracking-tight text-[12px]">
+              ★★★★★
+            </span>
+            <span>
+              <strong className="font-semibold text-white">4.9/5</strong>
+              <span className="text-white/75">
+                {" "}
+                · {isFr ? "3 000+ couples" : "3,000+ couples"}
+              </span>
+            </span>
+          </div>
+
+          {/* Eyebrow */}
+          <p className="mt-4 text-[10.5px] sm:text-[11px] font-medium tracking-[0.25em] uppercase text-white/75">
+            {isFr ? "FAIRE-PART DE MARIAGE NUMÉRIQUES" : "DIGITAL WEDDING INVITATIONS"}
+          </p>
+
+          {/* Hero Italic Serif H1 */}
+          <h1 className="mt-3 font-serif italic font-normal text-white text-[2.65rem] sm:text-[3.6rem] xl:text-[4.25rem] leading-[1.03] tracking-[-0.01em]">
+            {isFr ? (
+              <>
+                Le Plus Beau
+                <br />
+                Faire-Part Numérique
+                <br />
+                au Monde
+              </>
+            ) : (
+              <>
+                The World&apos;s Best
+                <br />
+                Digital Wedding
+                <br />
+                Invitation
+              </>
+            )}
+          </h1>
+
+          {/* Description Copy */}
+          <p className="mt-6 text-[14.5px] sm:text-[15.5px] text-white/85 leading-[1.65] max-w-[435px]">
+            {isFr ? (
+              <>
+                Des invitations numériques d&apos;exception, conçues par un vrai designer.
+                <br />
+                Animées, avec RSVP et réponses des invités réunies au même endroit.
+                <br />
+                À partir de 175€, paiement unique.
+              </>
+            ) : (
+              <>
+                Premium digital invitations, crafted by a real designer.
+                <br />
+                Animated, with RSVP and guest answers in one place.
+                <br />
+                From €175, one payment.
+              </>
+            )}
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <button
+              type="button"
+              onClick={() => scrollToSection("templates")}
+              className="bg-white hover:bg-[#FAF4EE] text-[#3E1820] rounded-full px-7 py-3.5 text-[11px] font-bold tracking-[0.16em] uppercase inline-flex items-center gap-2.5 shadow-[0_14px_32px_rgba(0,0,0,0.24)] transition-all hover:scale-[1.025] active:scale-[0.98] border-0 cursor-pointer"
+            >
+              <span>{isFr ? "EXPLORER LES MODÈLES" : "EXPLORE DESIGNS"}</span>
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("essential-vs-premium")}
+              className="text-[13px] font-medium text-white/90 hover:text-white underline underline-offset-4 decoration-white/60 hover:decoration-white transition-colors bg-transparent border-0 p-0 cursor-pointer"
+            >
+              {isFr ? "Comparer les formules" : "Compare plans"}
+            </button>
+          </div>
+        </motion.div>
+
+        {/* RIGHT COLUMN: Explorable Interactive iPhone Template Showcase (Clean, No Floating Sticker Images) */}
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.85, ease: "easeOut", delay: 0.12 }}
+          className="lg:col-span-6 relative flex flex-col items-center justify-center"
+        >
+          {/* Mode & Template Header Bar above Phone */}
+          <div className="mb-4 flex items-center justify-between w-full max-w-[330px] sm:max-w-[360px] gap-2">
+            <div className="inline-flex items-center rounded-full bg-white/10 border border-white/15 p-0.5 backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={() => setViewMode("live")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase transition-all border-0 cursor-pointer ${
+                  viewMode === "live"
+                    ? "bg-white text-[#3E1820] shadow-sm"
+                    : "bg-transparent text-white/80 hover:text-white"
+                }`}
+              >
+                <Smartphone className="w-3 h-3" />
+                <span>{isFr ? "Démo live" : "Live demo"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("cover")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase transition-all border-0 cursor-pointer ${
+                  viewMode === "cover"
+                    ? "bg-white text-[#3E1820] shadow-sm"
+                    : "bg-transparent text-white/80 hover:text-white"
+                }`}
+              >
+                <Layers className="w-3 h-3" />
+                <span>{isFr ? "Enveloppe" : "Cover"}</span>
+              </button>
+            </div>
+
+            <Link
+              href={`/templates/${currentTemplate.id}`}
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-white/85 hover:text-white transition-colors"
+            >
+              <span>{isFr ? "Personnaliser" : "Explore full"}</span>
+              <ExternalLink className="w-3 h-3" />
+            </Link>
+          </div>
+
+          {/* Phone + Prev/Next Controls */}
+          <div
+            className="relative flex items-center justify-center gap-3 sm:gap-5 w-full"
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+              const delta = endX - touchStartX.current;
+              if (Math.abs(delta) > 48) {
+                if (delta < 0) goNext();
+                else goPrev();
+              }
+              touchStartX.current = null;
+            }}
+          >
+            {/* Previous Template Button */}
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label={isFr ? "Modèle précédent" : "Previous template"}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/12 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
+            >
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+
+            {/* Central Explorable Realistic iPhone */}
+            <RealisticIPhone
+              size="hero"
+              variant="black-titanium"
+              dynamicIslandSize="lg"
+              className="w-[244px] h-[508px] xs:w-[258px] xs:h-[536px] sm:w-[274px] sm:h-[570px] md:w-[286px] md:h-[594px]"
+            >
+              {viewMode === "live" ? (
+                <iframe
+                  key={`${currentTemplate.id}-${currentIframeSrc}`}
+                  id="hero-template-iframe"
+                  src={currentIframeSrc}
+                  onLoad={handleIframeLoad}
+                  className="w-full h-full border-0 block bg-white"
+                  title={`${currentTemplate.name} Interactive Wedding Invitation`}
+                />
+              ) : (
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setViewMode("live")}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setViewMode("live");
+                    }
+                  }}
+                  className="relative w-full h-full cursor-pointer group"
+                >
+                  {activeIndex === 0 ? (
+                    <img
+                      src="/image/hero/lace-bow-invitation.jpg"
+                      alt="Mother of Pearl silk & lace cover"
+                      className="w-full h-full object-cover block"
+                    />
+                  ) : (
+                    <TemplatePhoneArt tpl={currentTemplate} />
+                  )}
+                  <div className="absolute inset-x-0 bottom-10 flex justify-center pointer-events-none">
+                    <span className="bg-white/95 text-[#3E1820] text-[9.5px] font-bold uppercase tracking-[0.16em] px-4 py-2 rounded-full shadow-lg">
+                      {isFr ? "Toucher pour explorer →" : "Tap to explore live →"}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </RealisticIPhone>
+
+            {/* Next Template Button */}
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label={isFr ? "Modèle suivant" : "Next template"}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/12 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
+            >
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+          </div>
+
+          {/* Explorable Template Selector Pills below iPhone */}
+          <div className="mt-5 flex flex-col items-center gap-2.5 w-full max-w-[440px]">
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              {EXPLORABLE_TEMPLATES.map((tpl, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <button
+                    key={tpl.id}
+                    type="button"
+                    onClick={() => handleSelectIndex(idx)}
+                    className={`px-3 py-1.5 rounded-full text-[11px] font-medium transition-all cursor-pointer border ${
+                      isSelected
+                        ? "bg-white text-[#3E1820] border-white shadow-sm font-semibold"
+                        : "bg-white/10 text-white/85 border-white/20 hover:bg-white/20 hover:text-white"
+                    }`}
+                  >
+                    {tpl.name}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[11px] text-white/70 text-center">
+              {isFr
+                ? "Faites défiler dans l'iPhone ou changez de modèle ci-dessus"
+                : "Scroll inside the iPhone or switch designs above to explore"}
+            </p>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
