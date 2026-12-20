@@ -7,3 +7,4 @@ export * from "./fixed-plugin";
 export * from "./limit-modal";
 export * from "./sticky-cta";
 export * from "./LivePhonePreview";
+export * from "./WeddingAssistant";

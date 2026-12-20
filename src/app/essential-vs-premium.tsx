@@ -102,7 +102,7 @@ function PremiumBeachScreen({
 
       {/* Custom Language & Theme Pill Bar (Interactive inside Phone!) */}
       <div className="relative z-20 w-full flex items-center justify-between px-3 pt-7">
-        <span className="w-4 h-4 rounded-full bg-[#8D2430] text-white text-[7px] font-bold flex items-center justify-center shadow-xs">
+        <span className="w-4 h-4 rounded-full bg-[#8D2430] text-white text-[7px] font-bold flex items-center justify-center shadow-sm">
           ♥
         </span>
         <button

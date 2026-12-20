@@ -142,7 +142,7 @@ export function TemplateOpenCardArt({ tpl }: { tpl: TemplateSummary }) {
             {/* Ribbon Slot */}
             <div className="w-7 h-1.5 rounded-full bg-[#DED7CA] shadow-inner mb-1" />
             {/* Draped Pleated Cream Silk Valance */}
-            <svg viewBox="0 0 180 54" className="w-full h-auto drop-shadow-xs">
+            <svg viewBox="0 0 180 54" className="w-full h-auto drop-shadow-sm">
               <defs>
                 <linearGradient id="drapeCream" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#FAF6EE" />

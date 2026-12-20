@@ -31,11 +31,12 @@ export function StickyCTA() {
     router.push("/templates"); // Redirect to templates first
   };
 
-  // Hide on customizer, pricing, and template detail pages to avoid overlapping controls
+  // Hide on customizer, pricing, admin, and template detail pages to avoid overlapping controls
   if (
     pathname === "/design" ||
     pathname?.startsWith("/pricing") ||
-    pathname?.startsWith("/templates/")
+    pathname?.startsWith("/templates/") ||
+    pathname?.startsWith("/admin")
   )
     return null;
 
@@ -48,7 +49,7 @@ export function StickyCTA() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="fixed bottom-5 right-5 z-40 max-w-[calc(100vw-2.5rem)]"
+            className="fixed bottom-5 left-4 sm:left-6 z-40 max-w-[calc(100vw-6.5rem)]"
           >
             <button
               onClick={handleStartDesigning}

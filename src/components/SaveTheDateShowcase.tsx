@@ -136,7 +136,7 @@ export function SaveTheDateShowcase({ defaultExpanded = false }: SaveTheDateShow
             onClick={() => setEdition("classic")}
             className={`px-4 py-1.5 rounded-[8px] text-[12px] font-medium transition-all border-0 cursor-pointer ${
               edition === "classic"
-                ? "bg-[#5C1E2B] text-white shadow-xs"
+                ? "bg-[#5C1E2B] text-white shadow-sm"
                 : "bg-transparent text-[#5E5450] hover:text-[#221D1C]"
             }`}
           >
@@ -148,7 +148,7 @@ export function SaveTheDateShowcase({ defaultExpanded = false }: SaveTheDateShow
             onClick={() => setEdition("3d")}
             className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] text-[12px] font-medium transition-all border-0 cursor-pointer ${
               edition === "3d"
-                ? "bg-[#5C1E2B] text-white shadow-xs"
+                ? "bg-[#5C1E2B] text-white shadow-sm"
                 : "bg-transparent text-[#5E5450] hover:text-[#221D1C]"
             }`}
           >
@@ -259,7 +259,7 @@ function SaveTheDateCard({
       >
         {/* Top-left LIMITED EDITION / 3D POP-UP Badge (Matches Reference Image 3) */}
         {item.badge && (
-          <span className="absolute top-3 left-3 z-30 bg-[#5C1E2B] text-white text-[8px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full shadow-xs">
+          <span className="absolute top-3 left-3 z-30 bg-[#5C1E2B] text-white text-[8px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full shadow-sm">
             {item.badge}
           </span>
         )}
@@ -269,7 +269,7 @@ function SaveTheDateCard({
           type="button"
           onClick={onToggleFavorite}
           aria-label={isFr ? "Ajouter aux favoris" : "Save to favorites"}
-          className="absolute top-2.5 right-2.5 z-30 w-7 h-7 rounded-full bg-white border border-[#EAE2D6] shadow-xs flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+          className="absolute top-2.5 right-2.5 z-30 w-7 h-7 rounded-full bg-white border border-[#EAE2D6] shadow-sm flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
         >
           <Heart
             className={`w-3.5 h-3.5 ${

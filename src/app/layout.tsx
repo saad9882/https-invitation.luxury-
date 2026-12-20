@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { playfairDisplay, cormorantGaramond, inter } from "@/lib/fonts";
-import { Layout, FixedPlugin, StickyCTA } from "@/components";
+import { Layout, FixedPlugin, StickyCTA, WeddingAssistant } from "@/components";
 
 export const metadata: Metadata = {
   title: "THE DIGITAL YES | Bespoke Digital Wedding Invitations & Save the Dates",
@@ -24,11 +24,12 @@ export default function RootLayout({
         ></script>
         <link rel="shortcut icon" href="/favicon.png" type="image/png" />
       </head>
-      <body className="font-sans bg-[#FBF9F6] text-[#2A2726]">
+      <body className="font-sans bg-[#FBF9F6] text-[#2A2726] overflow-x-hidden">
         <Layout>
           {children}
           <FixedPlugin />
           <StickyCTA />
+          <WeddingAssistant />
         </Layout>
         <link
           rel="stylesheet"

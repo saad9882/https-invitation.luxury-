@@ -29,6 +29,7 @@ export function middleware(request: NextRequest) {
   const reservedRootPaths = [
     "",
     "/",
+    "/admin",
     "/login",
     "/checkout",
     "/dashboard",

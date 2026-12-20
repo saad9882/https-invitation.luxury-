@@ -168,7 +168,7 @@ export function TemplateGallery({
                   onClick={() => setActiveFilter(tab.id)}
                   className={`px-3.5 py-2 rounded-[7px] text-[10px] font-semibold uppercase tracking-[0.14em] transition-all cursor-pointer border ${
                     isActive
-                      ? "bg-[#5C1E2B] text-white border-[#5C1E2B] shadow-xs"
+                      ? "bg-[#5C1E2B] text-white border-[#5C1E2B] shadow-sm"
                       : "bg-white text-[#524648] border-[#E4DDD4] hover:border-[#5C1E2B]/45"
                   }`}
                 >
@@ -290,7 +290,7 @@ function InvitationGridCard({
       >
         {/* Top-left NEW badge if applicable */}
         {tpl.isNew && (
-          <span className="absolute top-3.5 left-3.5 z-20 text-[8.5px] uppercase tracking-[0.14em] font-bold bg-[#5C1E2B] text-white px-2.5 py-1 rounded-full shadow-xs">
+          <span className="absolute top-3.5 left-3.5 z-20 text-[8.5px] uppercase tracking-[0.14em] font-bold bg-[#5C1E2B] text-white px-2.5 py-1 rounded-full shadow-sm">
             NEW
           </span>
         )}
@@ -300,7 +300,7 @@ function InvitationGridCard({
           type="button"
           onClick={onToggleFavorite}
           aria-label={isFr ? "Ajouter aux favoris" : "Save to favorites"}
-          className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-xs flex items-center justify-center transition-transform hover:scale-105 border-0 cursor-pointer"
+          className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-sm flex items-center justify-center transition-transform hover:scale-105 border-0 cursor-pointer"
         >
           <Heart
             className={`w-3.5 h-3.5 ${
