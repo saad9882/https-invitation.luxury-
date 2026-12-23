@@ -253,7 +253,7 @@ export function Navbar() {
         if (queryPart === "mode=3d") {
           window.dispatchEvent(new CustomEvent("set-std-mode", { detail: "3d" }));
         } else if (hashPart === "save-the-dates") {
-          window.dispatchEvent(new CustomEvent("set-std-mode", { detail: "classic" }));
+          window.dispatchEvent(new CustomEvent("set-std-mode", { detail: "limited" }));
         }
         const el = document.getElementById(hashPart);
         if (el) {

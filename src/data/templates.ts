@@ -7,7 +7,7 @@ export type TemplateCategory =
   | "CULTURAL"
   | "DESTINATION";
 
-export type SaveTheDateEdition = "classic" | "3d";
+export type SaveTheDateEdition = "3d" | "limited";
 
 export interface TemplateSummary {
   id: string;
@@ -216,10 +216,10 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     descriptionEn: "Deep burgundy velvet with antique gold oval frame and winter pine.",
     phoneImage: "/demos/save-the-dates/bridgerton.png",
     artVariant: "imperial-winter",
-    editionType: "classic",
+    editionType: "limited",
     badge: "LIMITED EDITION",
-    tag: "CLASSIC",
-    category: "CLASSIC",
+    tag: "WINTER",
+    category: "DESTINATION",
     price: 75,
   },
   {
@@ -230,7 +230,7 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     descriptionEn: "Pleated ivory curtains, crimson velvet bow and snowy chateau aisle.",
     phoneImage: "/demos/save-the-dates/france.png",
     artVariant: "chateau-winter",
-    editionType: "classic",
+    editionType: "limited",
     badge: "LIMITED EDITION",
     tag: "DESTINATION",
     category: "DESTINATION",
@@ -244,10 +244,10 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     descriptionEn: "Starry midnight city skyline under gentle snowfall and warm lights.",
     phoneImage: "/demos/save-the-dates/global.png",
     artVariant: "starlight-noel",
-    editionType: "classic",
+    editionType: "limited",
     badge: "LIMITED EDITION",
-    tag: "CLASSIC",
-    category: "CLASSIC",
+    tag: "DESTINATION",
+    category: "DESTINATION",
     price: 75,
   },
   {
@@ -258,7 +258,7 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     descriptionEn: "Twilight London Georgian square with glowing vintage carousel.",
     phoneImage: "/demos/save-the-dates/france.png",
     artVariant: "london-carousel",
-    editionType: "classic",
+    editionType: "limited",
     badge: "LIMITED EDITION",
     tag: "DESTINATION",
     category: "DESTINATION",
@@ -316,8 +316,8 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     artVariant: "chateau-3d",
     editionType: "3d",
     badge: "3D POP-UP",
-    tag: "CLASSIC",
-    category: "CLASSIC",
+    tag: "DESTINATION",
+    category: "DESTINATION",
     price: 75,
   },
   {
@@ -327,10 +327,10 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     description: "Draperies d'or baroque, colonnes théâtrales et bouquets de fleurs.",
     descriptionEn: "Baroque gold draperies, architectural columns and floral bouquets.",
     phoneImage: "/demos/save-the-dates/bridgerton.png",
-    editionType: "classic",
-    badge: "CLASSIC",
+    editionType: "limited",
+    badge: "LIMITED EDITION",
     tag: "BRIDGERTON",
-    category: "CLASSIC",
+    category: "FLORAL",
     price: 75,
   },
   {
@@ -340,8 +340,8 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     description: "Médaillon baroque aux deux cygnes majestueux sur paysage champêtre.",
     descriptionEn: "Baroque medallion with twin swans framed against a French estate.",
     phoneImage: "/demos/save-the-dates/france.png",
-    editionType: "classic",
-    badge: "CLASSIC",
+    editionType: "limited",
+    badge: "LIMITED EDITION",
     tag: "FRANCE",
     category: "DESTINATION",
     price: 75,
@@ -353,8 +353,8 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     description: "Architectures d'arches sculptées royales, rinceaux dorés et lotus.",
     descriptionEn: "Sculpted royal arches, golden filigree detailing and lotus blossoms.",
     phoneImage: "/demos/save-the-dates/muslim.png",
-    editionType: "classic",
-    badge: "CLASSIC",
+    editionType: "limited",
+    badge: "LIMITED EDITION",
     tag: "MUSLIM",
     category: "CULTURAL",
     price: 75,
@@ -366,8 +366,8 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     description: "Lampions suspendus aquarelle, colonne en pierre et nénuphars.",
     descriptionEn: "Watercolor hanging lanterns, stone columns and water lilies.",
     phoneImage: "/demos/save-the-dates/global.png",
-    editionType: "classic",
-    badge: "CLASSIC",
+    editionType: "limited",
+    badge: "LIMITED EDITION",
     tag: "GLOBAL",
     category: "FLORAL",
     price: 75,
