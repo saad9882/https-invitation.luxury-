@@ -365,7 +365,7 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background: url('assets/download.jfif') no-repeat center center;
+            background: url('assets/download.png') no-repeat center center;
             background-size: cover;
             z-index: 99999;
             display: flex;
@@ -779,18 +779,18 @@
                 left: 20px;
                 transform: none;
             }
-            
+
             .t-item {
                 text-align: left;
                 padding: 20px 0 20px 40px;
             }
-            
+
             .t-item::before {
                 left: 20px;
                 top: 24px;
                 transform: translateX(-50%);
             }
-            
+
             .t-item h3 {
                 display: block;
                 padding: 0;
@@ -798,14 +798,14 @@
                 font-size: 18px;
                 background: none !important;
             }
-            
+
             .t-item p {
                 display: block;
                 padding: 0;
                 margin: 0;
                 background: none !important;
             }
-            
+
             .t-time {
                 display: inline-block;
                 margin-bottom: 8px;
@@ -866,9 +866,11 @@
             0% {
                 box-shadow: 0 0 0 0 rgba(122, 46, 46, 0.7), 0 4px 12px rgba(122, 46, 46, 0.3);
             }
+
             70% {
                 box-shadow: 0 0 0 12px rgba(122, 46, 46, 0), 0 4px 12px rgba(122, 46, 46, 0.3);
             }
+
             100% {
                 box-shadow: 0 0 0 0 rgba(122, 46, 46, 0), 0 4px 12px rgba(122, 46, 46, 0.3);
             }
@@ -879,7 +881,8 @@
 <body>
 
     <div id="splash-screen" class="splash-screen">
-        <video id="splash-video" src="assets/splash.mp4" poster="assets/download.jfif" playsinline preload="auto" muted></video>
+        <video id="splash-video" src="assets/splash.mp4" poster="assets/download.jfif" playsinline preload="auto"
+            muted></video>
     </div>
 
     <section class="hero">
@@ -932,8 +935,7 @@
             <div class="details-actions">
                 <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Villa%20Montalcino" target="_blank"
                     rel="noopener noreferrer">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path
                             d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
                         <circle cx="12" cy="10" r="3" />
@@ -941,8 +943,7 @@
                     Google Maps
                 </a>
                 <button class="btn ghost" id="add-calendar-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M8 2v4" />
                         <path d="M16 2v4" />
                         <rect width="18" height="18" x="3" y="4" rx="2" />
@@ -1045,7 +1046,8 @@
                 </div>
 
                 <div class="gifts-divider" style="margin-top: 36px; text-align: center;">
-                    <img src="assets/flower.png" alt="Decorative Flower" data-deco style="max-width: 160px; margin: 0 auto; opacity: 0.9;">
+                    <img src="assets/flower.png" alt="Decorative Flower" data-deco
+                        style="max-width: 160px; margin: 0 auto; opacity: 0.9;">
                 </div>
             </div>
         </div>
@@ -1078,7 +1080,8 @@
 
                 <div class="field">
                     <label for="dietary">Allergies or dietary requirements</label>
-                    <textarea id="dietary" name="dietary" placeholder="e.g. gluten-free, lactose intolerant..." rows="3"></textarea>
+                    <textarea id="dietary" name="dietary" placeholder="e.g. gluten-free, lactose intolerant..."
+                        rows="3"></textarea>
                 </div>
 
                 <div class="field">
@@ -1088,27 +1091,38 @@
 
                 <div class="field">
                     <label>Companions</label>
-                    <p class="field-help" style="font-size: 12px; color: var(--ink-soft); margin: -4px 0 12px 0; line-height: 1.4; text-transform: none; letter-spacing: normal;">Add the people joining you and note any allergies they may have.</p>
+                    <p class="field-help"
+                        style="font-size: 12px; color: var(--ink-soft); margin: -4px 0 12px 0; line-height: 1.4; text-transform: none; letter-spacing: normal;">
+                        Add the people joining you and note any allergies they may have.</p>
                     <div style="display: flex; gap: 20px;">
                         <div style="flex: 1; display: flex; align-items: center; gap: 8px;">
-                            <label for="companions-adult" style="margin-bottom: 0; font-size: 13px; text-transform: none; letter-spacing: normal;">Adult</label>
-                            <input type="number" id="companions-adult" name="companions_adult" min="0" value="0" style="width: 70px; padding: 10px 12px;">
+                            <label for="companions-adult"
+                                style="margin-bottom: 0; font-size: 13px; text-transform: none; letter-spacing: normal;">Adult</label>
+                            <input type="number" id="companions-adult" name="companions_adult" min="0" value="0"
+                                style="width: 70px; padding: 10px 12px;">
                         </div>
                         <div style="flex: 1; display: flex; align-items: center; gap: 8px;">
-                            <label for="companions-child" style="margin-bottom: 0; font-size: 13px; text-transform: none; letter-spacing: normal;">Child</label>
-                            <input type="number" id="companions-child" name="companions_child" min="0" value="0" style="width: 70px; padding: 10px 12px;">
+                            <label for="companions-child"
+                                style="margin-bottom: 0; font-size: 13px; text-transform: none; letter-spacing: normal;">Child</label>
+                            <input type="number" id="companions-child" name="companions_child" min="0" value="0"
+                                style="width: 70px; padding: 10px 12px;">
                         </div>
                     </div>
                 </div>
 
-                <div class="field" style="display: flex; align-items: center; gap: 10px; margin-top: 24px; margin-bottom: 24px;">
-                    <input type="checkbox" id="transport" name="transport" value="yes" style="width: 20px; height: 20px; accent-color: var(--wine); margin: 0; cursor: pointer;">
-                    <label for="transport" style="margin-bottom: 0; cursor: pointer; text-transform: none; letter-spacing: normal; font-weight: normal;">I need transport to the venue</label>
+                <div class="field"
+                    style="display: flex; align-items: center; gap: 10px; margin-top: 24px; margin-bottom: 24px;">
+                    <input type="checkbox" id="transport" name="transport" value="yes"
+                        style="width: 20px; height: 20px; accent-color: var(--wine); margin: 0; cursor: pointer;">
+                    <label for="transport"
+                        style="margin-bottom: 0; cursor: pointer; text-transform: none; letter-spacing: normal; font-weight: normal;">I
+                        need transport to the venue</label>
                 </div>
 
                 <div class="field">
                     <label for="accommodation">Hotel / Accommodation / Area</label>
-                    <input type="text" id="accommodation" name="accommodation" placeholder="e.g. Hotel Borgo Antico, Montalcino area...">
+                    <input type="text" id="accommodation" name="accommodation"
+                        placeholder="e.g. Hotel Borgo Antico, Montalcino area...">
                 </div>
 
                 <div class="field">
@@ -1139,14 +1153,15 @@
     <audio id="bg-music" src="assets/music.mp3" loop></audio>
 
     <!-- Floating Audio Control -->
-    <button id="music-control" class="music-toggle-btn" aria-label="Toggle background music" title="Toggle background music">
+    <button id="music-control" class="music-toggle-btn" aria-label="Toggle background music"
+        title="Toggle background music">
         <!-- SVG Play Icon -->
         <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-            <path d="M8 5v14l11-7z"/>
+            <path d="M8 5v14l11-7z" />
         </svg>
         <!-- SVG Pause Icon -->
         <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display: none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
         </svg>
     </button>
 
@@ -1167,7 +1182,7 @@
 
             function playAudio() {
                 if (bgMusic) {
-                    bgMusic.play().then(function() {
+                    bgMusic.play().then(function () {
                         isMusicPlaying = true;
                         if (musicControl) {
                             musicControl.classList.add('playing');
@@ -1176,7 +1191,7 @@
                             iconPlay.style.display = 'none';
                             iconPause.style.display = 'block';
                         }
-                    }).catch(function(error) {
+                    }).catch(function (error) {
                         console.log("Audio playback was prevented:", error);
                     });
                 }
@@ -1205,7 +1220,7 @@
             }
 
             if (musicControl) {
-                musicControl.addEventListener('click', function(e) {
+                musicControl.addEventListener('click', function (e) {
                     e.stopPropagation();
                     toggleMusic();
                 });
@@ -1217,7 +1232,7 @@
                 }
                 if (splashScreen) {
                     splashScreen.classList.add('fade-out');
-                    setTimeout(function() {
+                    setTimeout(function () {
                         splashScreen.style.display = 'none';
                     }, 800);
                 }
@@ -1227,11 +1242,11 @@
 
             if (splashScreen && splashVideo) {
                 // Clicking splash screen plays video on first click, exits on second click
-                splashScreen.addEventListener('click', function() {
+                splashScreen.addEventListener('click', function () {
                     if (splashVideo.paused) {
                         var playPromise = splashVideo.play();
                         if (playPromise !== undefined) {
-                            playPromise.catch(function(error) {
+                            playPromise.catch(function (error) {
                                 console.log("Video playback blocked:", error);
                                 exitSplash();
                             });
@@ -1242,12 +1257,12 @@
                 });
 
                 // Smoothly fade in the video once it is playing (prevents visual loading flash)
-                splashVideo.addEventListener('playing', function() {
+                splashVideo.addEventListener('playing', function () {
                     splashVideo.classList.add('visible');
                 });
 
                 // Exit splash screen when video ends
-                splashVideo.addEventListener('ended', function() {
+                splashVideo.addEventListener('ended', function () {
                     exitSplash();
                 });
             } else if (splashScreen) {
