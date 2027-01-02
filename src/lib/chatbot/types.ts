@@ -48,6 +48,8 @@ export interface UnansweredQuestion {
   adminNote?: string;
 }
 
+export type ChatbotLanguage = "en" | "fr";
+
 export interface ChatbotResponsePayload {
   success: boolean;
   reply: string;
@@ -55,5 +57,6 @@ export interface ChatbotResponsePayload {
   followUpSuggestions?: string[];
   providerMode: "gemini" | "openai" | "rag_grounded";
   confidence: "high" | "medium" | "low";
+  detectedLanguage: ChatbotLanguage;
   sessionId: string;
 }

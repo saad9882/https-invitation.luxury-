@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { Navbar, Footer } from "@/components";
 
 // sections
+import LanguageAnnouncement from "@/components/LanguageAnnouncement";
 import Hero from "./hero";
 import IncludedFeatures from "./included-features";
 import TemplatesGallery from "@/components/TemplateGallery";
@@ -25,6 +26,7 @@ export default function Portfolio() {
   return (
     <>
       <Navbar />
+      <LanguageAnnouncement />
       <Hero activeDemoUrl={activeDemoUrl || undefined} />
       <TemplatesGallery onSelectTemplate={handleSelectTemplate} />
       <SaveTheDateShowcase />

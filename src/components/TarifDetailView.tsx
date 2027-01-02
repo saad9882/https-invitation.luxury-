@@ -120,7 +120,7 @@ export function TarifDetailView({ activeSlug }: TarifDetailViewProps) {
             {/* Big Editorial Italic Serif Title */}
             <h1
               style={{ fontFamily: "var(--font-display)" }}
-              className="text-5xl sm:text-6xl md:text-[4.25rem] italic font-normal text-[#221D1C] leading-[1.03] tracking-tight"
+              className="text-3xl sm:text-5xl md:text-[4rem] italic font-normal text-[#221D1C] leading-[1.05] tracking-tight"
             >
               {planName}
             </h1>
@@ -147,7 +147,7 @@ export function TarifDetailView({ activeSlug }: TarifDetailViewProps) {
             <div className="mt-7">
               <div
                 style={{ fontFamily: "var(--font-display)" }}
-                className="text-5xl sm:text-[3.5rem] font-normal text-[#221D1C] leading-none tracking-tight"
+                className="text-4xl sm:text-[3.5rem] font-normal text-[#221D1C] leading-none tracking-tight"
               >
                 {formattedPrice}
               </div>
@@ -194,7 +194,7 @@ export function TarifDetailView({ activeSlug }: TarifDetailViewProps) {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="lg:col-span-6"
           >
-            <div className="relative bg-[#EAE4DC] rounded-[1.75rem] p-6 sm:p-10 min-h-[460px] sm:min-h-[530px] flex flex-col items-center justify-center overflow-hidden shadow-sm border border-[#DFD7CB]">
+            <div className="relative bg-[#EAE4DC] rounded-[1.5rem] sm:rounded-[1.75rem] p-5 sm:p-10 min-h-[390px] sm:min-h-[520px] flex flex-col items-center justify-center overflow-hidden shadow-sm border border-[#DFD7CB]">
               {/* Subtle stationery props around the phone */}
               <img
                 src="/demos/template_3/assets/envelope.png"
@@ -216,7 +216,7 @@ export function TarifDetailView({ activeSlug }: TarifDetailViewProps) {
               />
 
               {/* Centered Realistic iPhone Mockup */}
-              <div className="relative z-10 w-[220px] sm:w-[244px] h-[445px] sm:h-[495px] rounded-[2.6rem] bg-[#161413] p-[7px] shadow-[0_28px_55px_-14px_rgba(34,29,28,0.38)]">
+              <div className="relative z-10 w-[min(66vw,244px)] aspect-[9/19.2] rounded-[2.4rem] sm:rounded-[2.6rem] bg-[#161413] p-[6px] sm:p-[7px] shadow-[0_28px_55px_-14px_rgba(34,29,28,0.38)]">
                 {/* Inner Screen */}
                 <div className="relative w-full h-full bg-white rounded-[2.2rem] overflow-hidden">
                   {/* Dynamic Island */}
@@ -256,7 +256,7 @@ export function TarifDetailView({ activeSlug }: TarifDetailViewProps) {
 
             <h2
               style={{ fontFamily: "var(--font-display)" }}
-              className="text-4xl sm:text-[2.65rem] italic font-normal text-[#221D1C] leading-[1.08] tracking-tight"
+              className="text-3xl sm:text-[2.65rem] italic font-normal text-[#221D1C] leading-[1.08] tracking-tight"
             >
               {everythingHeading}
             </h2>
@@ -419,8 +419,8 @@ export function TarifDetailView({ activeSlug }: TarifDetailViewProps) {
         </section>
       </div>
 
-      {/* FLOATING BOTTOM-RIGHT STICKY PILL (Matches Reference Screenshot 2) */}
-      <div className="fixed bottom-5 right-5 z-40 hidden sm:flex items-center gap-4 bg-[#FBF9F6]/95 backdrop-blur-md border border-[#D4C4B7] rounded-full pl-5 pr-2 py-1.5 shadow-xl">
+      {/* FLOATING BOTTOM-LEFT STICKY PILL (Clears Bottom-Right Wedding Assistant Launcher) */}
+      <div className="fixed bottom-5 left-5 z-40 hidden sm:flex items-center gap-4 bg-[#FBF9F6]/95 backdrop-blur-md border border-[#D4C4B7] rounded-full pl-5 pr-2 py-1.5 shadow-xl">
         <span className="text-xs font-medium text-[#7A7571] whitespace-nowrap">
           {planName} &middot;{" "}
           <strong className="text-[#221D1C] font-semibold">

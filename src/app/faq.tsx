@@ -26,13 +26,13 @@ export function Faq() {
   const handleOpen = (value: number) => setOpen(open === value ? null : value);
 
   return (
-    <section id="faq" className="py-24 lg:py-36 px-8 bg-[#FBF9F6] border-t border-[#D4C4B7]">
+    <section id="faq" className="py-14 sm:py-24 lg:py-32 px-5 sm:px-8 bg-[#FBF9F6] border-t border-[#D4C4B7]">
       <div className="container mx-auto max-w-4xl">
-        <div className="text-center mb-16 lg:mb-20">
-          <p className="font-sans text-xs uppercase tracking-widest text-[#7A7571] mb-3 font-semibold">
+        <div className="text-center mb-10 sm:mb-16 lg:mb-20">
+          <p className="font-sans text-[10.5px] sm:text-xs uppercase tracking-widest text-[#7A7571] mb-2.5 sm:mb-3 font-semibold">
             Questions & Answers
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-[#2A2726] leading-tight">
+          <h2 className="text-[1.85rem] sm:text-4xl lg:text-5xl font-serif font-normal text-[#2A2726] leading-tight">
             Frequently Asked Questions
           </h2>
         </div>

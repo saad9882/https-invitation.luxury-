@@ -8,36 +8,48 @@ import {
   sanitizeUserMessage,
 } from "@/lib/chatbot/security";
 import { generateWeddingAssistantReply } from "@/lib/chatbot/engine";
+import { detectChatbotLanguage } from "@/lib/chatbot/language";
 import { DEFAULT_WELCOME_MESSAGE, getChatbotSettings } from "@/lib/chatbot/knowledgeBase";
-import { ChatTurn } from "@/lib/chatbot/types";
+import { ChatbotLanguage, ChatTurn } from "@/lib/chatbot/types";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const lang = searchParams.get("lang") === "fr" ? "fr" : "en";
+
+  const quickActions =
+    lang === "fr"
+      ? [
+          "Explorer les modèles",
+          "Créer mon faire-part",
+          "Voir tarifs & formules",
+          "Comment ça marche ?",
+          "Paiement & Support",
+        ]
+      : [
+          "Explore Invitation Templates",
+          "Create My Wedding Invitation",
+          "View Pricing & Packages",
+          "How Does It Work?",
+          "Payment & Support",
+        ];
+
   try {
     const settings = await getChatbotSettings();
+    const welcomeFr =
+      "Bonjour ! Bienvenue dans notre univers de mariage. ❤️\n\nJe suis votre Assistant Mariage. Je peux vous aider à explorer nos modèles d'invitation, comprendre nos formules et vous guider pas à pas pour créer votre faire-part idéal.\n\nComment puis-je vous aider aujourd'hui ?";
+
     return NextResponse.json({
       success: true,
-      welcomeMessage: settings.welcomeMessage || DEFAULT_WELCOME_MESSAGE,
-      quickActions: [
-        "Explore Invitation Templates",
-        "Create My Wedding Invitation",
-        "View Pricing & Packages",
-        "How Does It Work?",
-        "Payment & Support",
-      ],
+      welcomeMessage: lang === "fr" ? welcomeFr : settings.welcomeMessage || DEFAULT_WELCOME_MESSAGE,
+      quickActions,
     });
   } catch {
     return NextResponse.json({
       success: true,
       welcomeMessage: DEFAULT_WELCOME_MESSAGE,
-      quickActions: [
-        "Explore Invitation Templates",
-        "Create My Wedding Invitation",
-        "View Pricing & Packages",
-        "How Does It Work?",
-        "Payment & Support",
-      ],
+      quickActions,
     });
   }
 }
@@ -58,14 +70,19 @@ export async function POST(request: Request) {
         ? rawSessionId
         : `wa_${crypto.randomBytes(12).toString("hex")}`;
 
-    // Rate limiting per IP + session
+    const explicitLanguage: ChatbotLanguage | undefined =
+      body.language === "fr" || body.language === "en" ? body.language : undefined;
+
     const clientKey = getClientIdentifier(request, sessionId);
     const rateCheck = checkRateLimit(clientKey, 20, 60_000);
     if (!rateCheck.allowed) {
       return NextResponse.json(
         {
           success: false,
-          error: `You're sending messages a bit too quickly. Please wait ${rateCheck.retryAfterSeconds}s and try again.`,
+          error:
+            explicitLanguage === "fr"
+              ? `Vous envoyez des messages un peu trop rapidement. Merci de patienter ${rateCheck.retryAfterSeconds}s.`
+              : `You're sending messages a bit too quickly. Please wait ${rateCheck.retryAfterSeconds}s and try again.`,
         },
         {
           status: 429,
@@ -77,34 +94,14 @@ export async function POST(request: Request) {
     const message = sanitizeUserMessage(body.message);
     if (!message) {
       return NextResponse.json(
-        { success: false, error: "Please enter a message." },
+        {
+          success: false,
+          error: explicitLanguage === "fr" ? "Veuillez saisir un message." : "Please enter a message.",
+        },
         { status: 400 }
       );
     }
 
-    // Prompt injection & confidential data protection
-    const security = detectSecurityViolation(message);
-    if (security.blocked) {
-      const safeRefusal =
-        security.reason === "confidential_data"
-          ? "I cannot access internal database records, customer information, payment records, or system configuration. I'm happy to help with our wedding invitation templates, packages, customization, or guest RSVP features!"
-          : "I'm here exclusively as your Wedding Assistant for THE DIGITAL YES. How can I help you explore our invitation designs, pricing plans, or creation steps?";
-
-      return NextResponse.json({
-        success: true,
-        reply: safeRefusal,
-        links: [
-          { label: "Explore Templates", href: "/templates" },
-          { label: "View Pricing", href: "/pricing" },
-        ],
-        followUpSuggestions: ["Explore Invitation Templates", "View Pricing & Packages"],
-        providerMode: "rag_grounded",
-        confidence: "high",
-        sessionId,
-      });
-    }
-
-    // Sanitize conversation history
     const rawHistory = Array.isArray(body.history) ? body.history : [];
     const history: ChatTurn[] = rawHistory
       .slice(-10)
@@ -120,13 +117,50 @@ export async function POST(request: Request) {
       }))
       .filter((item: ChatTurn) => item.content.length > 0);
 
+    const detectedLanguage = detectChatbotLanguage(message, explicitLanguage, history);
+
+    const security = detectSecurityViolation(message);
+    if (security.blocked) {
+      const safeRefusal =
+        detectedLanguage === "fr"
+          ? security.reason === "confidential_data"
+            ? "Je ne peux pas accéder aux bases de données internes, aux informations clients, aux paiements ni à la configuration système. Je peux toutefois vous aider pour nos modèles, tarifs ou liens RSVP !"
+            : "Je suis votre Assistant Mariage dédié à THE DIGITAL YES. Comment puis-je vous aider à explorer nos modèles, tarifs ou étapes de création ?"
+          : security.reason === "confidential_data"
+          ? "I cannot access internal database records, customer information, payment records, or system configuration. I'm happy to help with our wedding invitation templates, packages, customization, or guest RSVP features!"
+          : "I'm here exclusively as your Wedding Assistant for THE DIGITAL YES. How can I help you explore our invitation designs, pricing plans, or creation steps?";
+
+      return NextResponse.json({
+        success: true,
+        reply: safeRefusal,
+        links: [
+          {
+            label: detectedLanguage === "fr" ? "Explorer les modèles" : "Explore Templates",
+            href: "/templates",
+          },
+          {
+            label: detectedLanguage === "fr" ? "Voir les tarifs" : "View Pricing",
+            href: "/pricing",
+          },
+        ],
+        followUpSuggestions:
+          detectedLanguage === "fr"
+            ? ["Explorer les modèles", "Voir tarifs & formules"]
+            : ["Explore Invitation Templates", "View Pricing & Packages"],
+        providerMode: "rag_grounded",
+        confidence: "high",
+        detectedLanguage,
+        sessionId,
+      });
+    }
+
     const result = await generateWeddingAssistantReply({
       message,
       history,
       sessionId,
+      explicitLanguage,
     });
 
-    // Persist conversation & unanswered log separately from customer/payment tables
     try {
       const client = await clientPromise;
       const db = client.db("wedding_app");
@@ -136,7 +170,12 @@ export async function POST(request: Request) {
         { sessionId },
         {
           $setOnInsert: { sessionId, createdAt: now },
-          $set: { updatedAt: now, lastMessage: message, lastConfidence: result.confidence },
+          $set: {
+            updatedAt: now,
+            lastMessage: message,
+            lastConfidence: result.confidence,
+            lastLanguage: result.detectedLanguage,
+          },
           $push: {
             messages: {
               $each: [
@@ -147,6 +186,7 @@ export async function POST(request: Request) {
                   links: result.links,
                   confidence: result.confidence,
                   providerMode: result.providerMode,
+                  language: result.detectedLanguage,
                   timestamp: now.toISOString(),
                 },
               ],
@@ -162,12 +202,12 @@ export async function POST(request: Request) {
           sessionId,
           question: message,
           normalizedQuestion: message.toLowerCase(),
+          language: result.detectedLanguage,
           resolved: false,
           createdAt: now.toISOString(),
         });
       }
     } catch (dbErr) {
-      // Do not fail user chat response if logging hits transient DB issue
       console.warn("Chatbot conversation persistence skipped:", dbErr);
     }
 

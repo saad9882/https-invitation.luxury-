@@ -21,7 +21,7 @@ interface HeroProps {
   activeDemoUrl?: string;
 }
 
-const EXPLORABLE_TEMPLATES = TEMPLATES.slice(0, 6);
+const EXPLORABLE_TEMPLATES = TEMPLATES;
 
 export function Hero({ activeDemoUrl }: HeroProps) {
   const { language } = useLanguage();
@@ -83,7 +83,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
 
   return (
     <section
-      className="relative min-h-[86vh] lg:min-h-[780px] w-full flex items-center overflow-hidden pt-[66px]"
+      className="relative min-h-[78vh] lg:min-h-[760px] w-full flex items-center overflow-hidden"
       style={{
         background:
           "radial-gradient(ellipse at 68% 45%, #752535 0%, #611E2B 48%, #4F1521 82%, #41101B 100%)",
@@ -95,11 +95,11 @@ export function Hero({ activeDemoUrl }: HeroProps) {
       {/* Subtle Ambient Glow behind iPhone */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[10%] top-[20%] w-[440px] h-[440px] rounded-full bg-[#9D4052]/20 blur-[110px] z-[1]"
+        className="pointer-events-none absolute right-[10%] top-[20%] w-[360px] sm:w-[440px] h-[360px] sm:h-[440px] rounded-full bg-[#9D4052]/20 blur-[110px] z-[1]"
       />
 
-      <div className="relative z-20 w-full max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8">
-        {/* LEFT COLUMN: Clean Editorial Headline & CTA (Social Stats Removed) */}
+      <div className="relative z-20 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-14 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+        {/* LEFT COLUMN: Clean Editorial Headline & CTA */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -107,8 +107,8 @@ export function Hero({ activeDemoUrl }: HeroProps) {
           className="lg:col-span-6 flex flex-col items-start text-left max-w-[540px]"
         >
           {/* Rating Row */}
-          <div className="flex items-center gap-2.5 text-[12.5px] text-white/90">
-            <span className="flex items-center gap-0.5 text-[#E8AF82] tracking-tight text-[12px]">
+          <div className="flex items-center gap-2 text-[12px] sm:text-[12.5px] text-white/90">
+            <span className="flex items-center gap-0.5 text-[#E8AF82] tracking-tight text-[11.5px]">
               ★★★★★
             </span>
             <span>
@@ -121,12 +121,12 @@ export function Hero({ activeDemoUrl }: HeroProps) {
           </div>
 
           {/* Eyebrow */}
-          <p className="mt-4 text-[10.5px] sm:text-[11px] font-medium tracking-[0.25em] uppercase text-white/75">
+          <p className="mt-3 sm:mt-4 text-[10px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.25em] uppercase text-white/75">
             {isFr ? "FAIRE-PART DE MARIAGE NUMÉRIQUES" : "DIGITAL WEDDING INVITATIONS"}
           </p>
 
-          {/* Hero Italic Serif H1 */}
-          <h1 className="mt-3 font-serif italic font-normal text-white text-[2.65rem] sm:text-[3.6rem] xl:text-[4.25rem] leading-[1.03] tracking-[-0.01em]">
+          {/* Responsive Hero Italic Serif H1 */}
+          <h1 className="mt-2.5 sm:mt-3 font-serif italic font-normal text-white text-[2.05rem] xs:text-[2.35rem] sm:text-[3.3rem] xl:text-[4.15rem] leading-[1.08] sm:leading-[1.04] tracking-[-0.01em]">
             {isFr ? (
               <>
                 Le Plus Beau
@@ -147,32 +147,28 @@ export function Hero({ activeDemoUrl }: HeroProps) {
           </h1>
 
           {/* Description Copy */}
-          <p className="mt-6 text-[14.5px] sm:text-[15.5px] text-white/85 leading-[1.65] max-w-[435px]">
+          <p className="mt-4 sm:mt-6 text-[13.5px] sm:text-[15.5px] text-white/85 leading-[1.6] max-w-[435px]">
             {isFr ? (
               <>
                 Des invitations numériques d&apos;exception, conçues par un vrai designer.
-                <br />
                 Animées, avec RSVP et réponses des invités réunies au même endroit.
-                <br />
                 À partir de 175€, paiement unique.
               </>
             ) : (
               <>
                 Premium digital invitations, crafted by a real designer.
-                <br />
                 Animated, with RSVP and guest answers in one place.
-                <br />
                 From €175, one payment.
               </>
             )}
           </p>
 
           {/* CTA Buttons */}
-          <div className="mt-8 flex flex-wrap items-center gap-6">
+          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
             <button
               type="button"
               onClick={() => scrollToSection("templates")}
-              className="bg-white hover:bg-[#FAF4EE] text-[#3E1820] rounded-full px-7 py-3.5 text-[11px] font-bold tracking-[0.16em] uppercase inline-flex items-center gap-2.5 shadow-[0_14px_32px_rgba(0,0,0,0.24)] transition-all hover:scale-[1.025] active:scale-[0.98] border-0 cursor-pointer"
+              className="bg-white hover:bg-[#FAF4EE] text-[#3E1820] rounded-full px-6 sm:px-7 py-3 sm:py-3.5 text-[10.5px] sm:text-[11px] font-bold tracking-[0.15em] uppercase inline-flex items-center gap-2 shadow-[0_14px_32px_rgba(0,0,0,0.24)] transition-all hover:scale-[1.025] active:scale-[0.98] border-0 cursor-pointer"
             >
               <span>{isFr ? "EXPLORER LES MODÈLES" : "EXPLORE DESIGNS"}</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
@@ -181,27 +177,27 @@ export function Hero({ activeDemoUrl }: HeroProps) {
             <button
               type="button"
               onClick={() => scrollToSection("essential-vs-premium")}
-              className="text-[13px] font-medium text-white/90 hover:text-white underline underline-offset-4 decoration-white/60 hover:decoration-white transition-colors bg-transparent border-0 p-0 cursor-pointer"
+              className="text-[12.5px] sm:text-[13px] font-medium text-white/90 hover:text-white underline underline-offset-4 decoration-white/60 hover:decoration-white transition-colors bg-transparent border-0 p-0 cursor-pointer"
             >
               {isFr ? "Comparer les formules" : "Compare plans"}
             </button>
           </div>
         </motion.div>
 
-        {/* RIGHT COLUMN: Explorable Interactive iPhone Template Showcase (Clean, No Floating Sticker Images) */}
+        {/* RIGHT COLUMN: Explorable Interactive iPhone Template Showcase */}
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.85, ease: "easeOut", delay: 0.12 }}
-          className="lg:col-span-6 relative flex flex-col items-center justify-center"
+          className="lg:col-span-6 relative flex flex-col items-center justify-center w-full"
         >
           {/* Mode & Template Header Bar above Phone */}
-          <div className="mb-4 flex items-center justify-between w-full max-w-[330px] sm:max-w-[360px] gap-2">
+          <div className="mb-3.5 sm:mb-4 flex items-center justify-between w-full max-w-[300px] sm:max-w-[350px] gap-2">
             <div className="inline-flex items-center rounded-full bg-white/10 border border-white/15 p-0.5 backdrop-blur-sm">
               <button
                 type="button"
                 onClick={() => setViewMode("live")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase transition-all border-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1 text-[9.5px] sm:text-[10px] font-semibold tracking-[0.08em] uppercase transition-all border-0 cursor-pointer ${
                   viewMode === "live"
                     ? "bg-white text-[#3E1820] shadow-sm"
                     : "bg-transparent text-white/80 hover:text-white"
@@ -213,7 +209,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
               <button
                 type="button"
                 onClick={() => setViewMode("cover")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase transition-all border-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1 text-[9.5px] sm:text-[10px] font-semibold tracking-[0.08em] uppercase transition-all border-0 cursor-pointer ${
                   viewMode === "cover"
                     ? "bg-white text-[#3E1820] shadow-sm"
                     : "bg-transparent text-white/80 hover:text-white"
@@ -226,16 +222,16 @@ export function Hero({ activeDemoUrl }: HeroProps) {
 
             <Link
               href={`/templates/${currentTemplate.id}`}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-white/85 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-medium text-white/85 hover:text-white transition-colors"
             >
               <span>{isFr ? "Personnaliser" : "Explore full"}</span>
               <ExternalLink className="w-3 h-3" />
             </Link>
           </div>
 
-          {/* Phone + Prev/Next Controls */}
+          {/* Phone + Prev/Next Controls (Fluid Proportion on Mobile) */}
           <div
-            className="relative flex items-center justify-center gap-3 sm:gap-5 w-full"
+            className="relative flex items-center justify-center gap-2 sm:gap-5 w-full"
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0]?.clientX ?? null;
             }}
@@ -250,22 +246,20 @@ export function Hero({ activeDemoUrl }: HeroProps) {
               touchStartX.current = null;
             }}
           >
-            {/* Previous Template Button */}
             <button
               type="button"
               onClick={goPrev}
               aria-label={isFr ? "Modèle précédent" : "Previous template"}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/12 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
             >
               <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
-            {/* Central Explorable Realistic iPhone */}
             <RealisticIPhone
               size="hero"
               variant="black-titanium"
               dynamicIslandSize="lg"
-              className="w-[244px] h-[508px] xs:w-[258px] xs:h-[536px] sm:w-[274px] sm:h-[570px] md:w-[286px] md:h-[594px]"
+              className="w-[214px] xs:w-[234px] sm:w-[268px] md:w-[286px] aspect-[9/19.2]"
             >
               {viewMode === "live" ? (
                 <iframe
@@ -298,8 +292,8 @@ export function Hero({ activeDemoUrl }: HeroProps) {
                   ) : (
                     <TemplatePhoneArt tpl={currentTemplate} />
                   )}
-                  <div className="absolute inset-x-0 bottom-10 flex justify-center pointer-events-none">
-                    <span className="bg-white/95 text-[#3E1820] text-[9.5px] font-bold uppercase tracking-[0.16em] px-4 py-2 rounded-full shadow-lg">
+                  <div className="absolute inset-x-0 bottom-8 sm:bottom-10 flex justify-center pointer-events-none">
+                    <span className="bg-white/95 text-[#3E1820] text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.14em] px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg">
                       {isFr ? "Toucher pour explorer →" : "Tap to explore live →"}
                     </span>
                   </div>
@@ -307,19 +301,18 @@ export function Hero({ activeDemoUrl }: HeroProps) {
               )}
             </RealisticIPhone>
 
-            {/* Next Template Button */}
             <button
               type="button"
               onClick={goNext}
               aria-label={isFr ? "Modèle suivant" : "Next template"}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/12 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
             >
               <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
 
-          {/* Explorable Template Selector Pills below iPhone */}
-          <div className="mt-5 flex flex-col items-center gap-2.5 w-full max-w-[440px]">
+          {/* Explorable Template Selector Pills below iPhone (4 real templates) */}
+          <div className="mt-4 sm:mt-5 flex flex-col items-center gap-2 w-full max-w-[440px]">
             <div className="flex flex-wrap items-center justify-center gap-1.5">
               {EXPLORABLE_TEMPLATES.map((tpl, idx) => {
                 const isSelected = idx === activeIndex;
@@ -328,7 +321,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
                     key={tpl.id}
                     type="button"
                     onClick={() => handleSelectIndex(idx)}
-                    className={`px-3 py-1.5 rounded-full text-[11px] font-medium transition-all cursor-pointer border ${
+                    className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10.5px] sm:text-[11px] font-medium transition-all cursor-pointer border ${
                       isSelected
                         ? "bg-white text-[#3E1820] border-white shadow-sm font-semibold"
                         : "bg-white/10 text-white/85 border-white/20 hover:bg-white/20 hover:text-white"
@@ -339,7 +332,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
                 );
               })}
             </div>
-            <p className="text-[11px] text-white/70 text-center">
+            <p className="text-[10.5px] sm:text-[11px] text-white/70 text-center">
               {isFr
                 ? "Faites défiler dans l'iPhone ou changez de modèle ci-dessus"
                 : "Scroll inside the iPhone or switch designs above to explore"}

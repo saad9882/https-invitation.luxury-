@@ -9,6 +9,7 @@ import { getTemplateById } from "@/data/templates";
 function DesignContent() {
   const params = useSearchParams();
   const router = useRouter();
+  const [mobileView, setMobileView] = useState<"editor" | "preview">("editor");
 
   const planParam = params.get("plan");
   
@@ -253,9 +254,40 @@ function DesignContent() {
   }
 
   return (
-    <div className="flex w-full h-screen font-sans bg-[#EBE7E0] text-[#2A2726] overflow-hidden">
+    <div className="flex flex-col lg:flex-row w-full min-h-screen lg:h-screen font-sans bg-[#EBE7E0] text-[#2A2726] lg:overflow-hidden">
+      {/* Mobile Mode Switcher (Editor vs Live Phone Preview) */}
+      <div className="lg:hidden sticky top-0 z-40 bg-[#FBF9F6] border-b border-[#D4C4B7] px-4 py-2.5 flex items-center justify-between gap-2">
+        <span className="font-serif italic text-base text-[#5C2C35] truncate">
+          Invitation Studio
+        </span>
+        <div className="inline-flex rounded-full bg-[#EBE7E0] p-0.5 border border-[#D4C4B7]">
+          <button
+            type="button"
+            onClick={() => setMobileView("editor")}
+            className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors border-0 cursor-pointer ${
+              mobileView === "editor" ? "bg-[#5C2C35] text-white" : "bg-transparent text-[#5C2C35]"
+            }`}
+          >
+            Edit Details
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileView("preview")}
+            className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors border-0 cursor-pointer ${
+              mobileView === "preview" ? "bg-[#5C2C35] text-white" : "bg-transparent text-[#5C2C35]"
+            }`}
+          >
+            Live Phone
+          </button>
+        </div>
+      </div>
+
       {/* LEFT PANEL: The customizable editor tools panel */}
-      <div className="w-full max-w-md h-full flex-shrink-0">
+      <div
+        className={`w-full lg:max-w-md lg:h-full flex-shrink-0 ${
+          mobileView === "editor" ? "block" : "hidden lg:block"
+        }`}
+      >
         <EditorPanel
           plan={plan}
           templateId={templateParam || "template_3"}
@@ -307,8 +339,12 @@ function DesignContent() {
       </div>
 
       {/* RIGHT PANEL: Live preview of selected template inside an iPhone container */}
-      <div className="flex-1 flex flex-col items-center justify-center p-4 lg:p-8 bg-[#EBE7E0] overflow-y-auto">
-        <div className="relative w-[320px] h-[640px] md:w-[360px] md:h-[720px] border-[10px] border-[#2A2726] rounded-[3rem] bg-black shadow-2xl overflow-hidden flex flex-col">
+      <div
+        className={`flex-1 flex-col items-center justify-center p-4 sm:p-6 lg:p-8 bg-[#EBE7E0] overflow-y-auto ${
+          mobileView === "preview" ? "flex min-h-[calc(100vh-52px)]" : "hidden lg:flex"
+        }`}
+      >
+        <div className="relative w-[min(84vw,340px)] lg:w-[350px] aspect-[9/19.2] max-h-[84vh] border-[8px] sm:border-[10px] border-[#2A2726] rounded-[2.6rem] sm:rounded-[3rem] bg-black shadow-2xl overflow-hidden flex flex-col">
           {/* Dynamic Island */}
           <div className="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-full z-50 flex items-center justify-between px-3">
             <span className="w-1.5 h-1.5 rounded-full bg-[#1C1C1E] block" />

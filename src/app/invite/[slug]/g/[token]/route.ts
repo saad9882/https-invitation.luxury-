@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import clientPromise from "@/lib/mongodb";
+import { resolveTemplateFolder } from "@/data/templates";
 
 interface RouteProps {
   params: {
@@ -31,7 +32,13 @@ export async function GET(request: Request, { params }: RouteProps) {
     }
 
     const templateId = invitation.templateId || "template_3";
-    const filePath = path.join(process.cwd(), "src", "templates-source", `${templateId}.html`);
+    const folderName = resolveTemplateFolder(templateId);
+    const encodedFolder = encodeURIComponent(folderName);
+    let filePath = path.join(process.cwd(), "src", "templates-source", `${folderName}.html`);
+
+    if (!fs.existsSync(filePath)) {
+      filePath = path.join(process.cwd(), "public", "demos", folderName, "index.html");
+    }
 
     if (!fs.existsSync(filePath)) {
       console.error(`Template source file not found: ${filePath}`);
@@ -41,7 +48,7 @@ export async function GET(request: Request, { params }: RouteProps) {
     let html = fs.readFileSync(filePath, "utf8");
 
     // Base tag & Robots noindex for guest privacy
-    const baseTag = `<base href="/demos/${templateId}/" />\n  <meta name="robots" content="noindex, nofollow" />`;
+    const baseTag = `<base href="/demos/${encodedFolder}/" />\n  <meta name="robots" content="noindex, nofollow" />`;
     html = html.replace("<head>", `<head>\n  ${baseTag}`);
 
     // Dynamic replacements

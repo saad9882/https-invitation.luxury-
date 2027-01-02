@@ -6,6 +6,11 @@
   :root {
     --font-serif: var(--font-accent);
   }
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
   body {
     background-color: #FBF9F6;
     color: #2A2726;

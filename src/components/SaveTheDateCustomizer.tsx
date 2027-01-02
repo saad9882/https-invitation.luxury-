@@ -532,7 +532,7 @@ export function SaveTheDateCustomizer({ initialTemplate, allTemplates }: Customi
           <div
             id="save-the-date-print-area"
             ref={printAreaRef}
-            className="w-[325px] h-[455px] sm:w-[350px] sm:h-[490px] md:w-[380px] md:h-[532px] relative overflow-hidden flex flex-col items-center justify-between p-8 sm:p-10 select-none bg-cover bg-center"
+            className="w-[min(88vw,380px)] aspect-[5/7] relative overflow-hidden flex flex-col items-center justify-between p-6 sm:p-10 select-none bg-cover bg-center"
             style={{
               backgroundImage: `url(${activeTemplate.phoneImage})`,
             }}

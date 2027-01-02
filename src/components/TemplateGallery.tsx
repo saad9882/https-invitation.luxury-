@@ -120,20 +120,20 @@ export function TemplateGallery({
   return (
     <section
       id="templates"
-      className="bg-white py-14 sm:py-20 px-5 sm:px-10 lg:px-14 text-[#221D1C]"
+      className="bg-white py-12 sm:py-18 lg:py-20 px-4 sm:px-8 lg:px-14 text-[#221D1C]"
     >
       <div className="max-w-[1280px] mx-auto w-full">
         {showPageHeading && (
-          <div className="mb-5">
-            <h1 className="font-serif italic font-normal text-4xl sm:text-5xl text-[#221D1C] tracking-tight leading-[1.08]">
+          <div className="mb-4 sm:mb-5">
+            <h1 className="font-serif italic font-normal text-3xl sm:text-4xl lg:text-5xl text-[#221D1C] tracking-tight leading-[1.08]">
               {isFr ? "Faire-part de mariage numériques" : "Digital wedding invitations"}
             </h1>
           </div>
         )}
 
-        {/* TOP EDITORIAL DESCRIPTION & 4 PILLS (Matches Reference Image 2) */}
+        {/* TOP EDITORIAL DESCRIPTION & 4 PILLS */}
         <div className="max-w-[560px]">
-          <p className="text-[14.5px] sm:text-[15px] text-[#6E6460] leading-[1.6]">
+          <p className="text-[13.5px] sm:text-[15px] text-[#6E6460] leading-[1.6]">
             {isFr
               ? "Votre faire-part de mariage complet en un seul lien : l'enveloppe qui s'ouvre, chaque détail du jour J et le RSVP. Partagez-le par WhatsApp, e-mail ou SMS."
               : "Your complete wedding invitation in one link: the envelope that opens, every detail of the day and the RSVP. Share it by WhatsApp, email, SMS or anywhere you like."}
@@ -178,16 +178,16 @@ export function TemplateGallery({
             })}
           </div>
 
-          {/* Compact Search + Favorites Toggle */}
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:flex items-center gap-2 bg-white border border-[#E4DDD4] rounded-[8px] px-2.5 py-1.5 focus-within:border-[#5C1E2B]/60">
-              <Search className="w-3.5 h-3.5 text-[#8A7F7B]" />
+          {/* Compact Search + Favorites Toggle (Full Responsive on Mobile) */}
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+            <div className="flex flex-1 sm:flex-initial items-center gap-2 bg-white border border-[#E4DDD4] rounded-[8px] px-2.5 py-1.5 focus-within:border-[#5C1E2B]/60">
+              <Search className="w-3.5 h-3.5 text-[#8A7F7B] shrink-0" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={isFr ? "Rechercher..." : "Search..."}
-                className="w-28 lg:w-36 bg-transparent text-[11px] text-[#221D1C] placeholder:text-[#9C928E] focus:outline-none border-0"
+                className="w-full sm:w-28 lg:w-36 bg-transparent text-[11px] text-[#221D1C] placeholder:text-[#9C928E] focus:outline-none border-0"
               />
             </div>
 
@@ -286,7 +286,7 @@ function InvitationGridCard({
             onSelect();
           }
         }}
-        className="aspect-[1.06/1] bg-[#E6E1D7] w-full rounded-[16px] relative overflow-hidden flex items-center justify-center p-4 sm:p-5 hover:shadow-[0_14px_30px_-10px_rgba(38,29,24,0.18)] transition-all duration-300 cursor-pointer select-none"
+        className="aspect-[1.06/1] bg-[#E6E1D7] w-full rounded-[16px] relative overflow-hidden flex items-center justify-center p-3.5 sm:p-5 hover:shadow-[0_14px_30px_-10px_rgba(38,29,24,0.18)] transition-all duration-300 cursor-pointer select-none"
       >
         {/* Top-left NEW badge if applicable */}
         {tpl.isNew && (
@@ -311,7 +311,7 @@ function InvitationGridCard({
         </button>
 
         {/* SIDE-BY-SIDE: REALISTIC iPHONE (LEFT) + OPEN INVITATION CARD (RIGHT) */}
-        <div className="w-full h-full flex items-center justify-center gap-3.5 pt-2">
+        <div className="w-full h-full flex items-center justify-center gap-2.5 sm:gap-3.5 pt-2">
           {/* Left: Photorealistic iPhone Mockup */}
           <div className="w-[41%] aspect-[9/19.2] flex-shrink-0 transition-transform duration-300 group-hover:-translate-y-1">
             <RealisticIPhone
@@ -332,19 +332,19 @@ function InvitationGridCard({
         </div>
       </div>
 
-      {/* CAPTION BELOW STUDIO BOX (Exact Match to Reference Image 2) */}
+      {/* CAPTION BELOW STUDIO BOX */}
       <button
         type="button"
         onClick={onSelect}
-        className="mt-3.5 text-left bg-transparent border-0 p-0 cursor-pointer"
+        className="mt-3 text-left bg-transparent border-0 p-0 cursor-pointer"
       >
-        <h3 className="font-serif italic font-normal text-[19px] text-[#221D1C] group-hover:text-[#5C1E2B] transition-colors leading-snug">
+        <h3 className="font-serif italic font-normal text-[17px] sm:text-[19px] text-[#221D1C] group-hover:text-[#5C1E2B] transition-colors leading-snug">
           {tpl.name}
         </h3>
-        <span className="block text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#7B726E] mt-0.5">
+        <span className="block text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#7B726E] mt-0.5">
           {categoryText}
         </span>
-        <p className="text-[12.5px] text-[#7A716D] leading-snug mt-1 line-clamp-2">
+        <p className="text-[12px] sm:text-[12.5px] text-[#7A716D] leading-snug mt-1 line-clamp-2">
           {descText}
         </p>
       </button>

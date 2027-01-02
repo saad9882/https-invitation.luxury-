@@ -23,22 +23,22 @@ export function IncludedFeatures() {
   return (
     <>
       {/* Section 1: The Difference Comparison Grid */}
-      <section id="the-difference" className="bg-[#EBE7E0] border-t border-[#D4C4B7] py-24 px-4 md:px-8 w-full flex flex-col items-center">
+      <section id="the-difference" className="bg-[#EBE7E0] border-t border-[#D4C4B7] py-14 sm:py-24 px-4 md:px-8 w-full flex flex-col items-center">
         <div className="max-w-5xl mx-auto w-full flex flex-col items-center">
           
           {/* Header */}
-          <span className="text-[10px] tracking-widest uppercase text-[#7A7571] text-center mb-4 font-bold font-sans">
+          <span className="text-[10px] tracking-widest uppercase text-[#7A7571] text-center mb-3 sm:mb-4 font-bold font-sans">
             THE DIFFERENCE
           </span>
-          <h2 className="text-4xl md:text-5xl font-serif text-[#5C2C35] text-center max-w-2xl mx-auto font-light leading-tight">
+          <h2 className="text-[1.85rem] sm:text-4xl md:text-5xl font-serif text-[#5C2C35] text-center max-w-2xl mx-auto font-light leading-tight px-2">
             Your wedding deserves <span className="italic">something extraordinary</span>.
           </h2>
-          <p className="text-sm font-sans text-[#7A7571] text-center max-w-xl mx-auto mt-6">
+          <p className="text-xs sm:text-sm font-sans text-[#7A7571] text-center max-w-xl mx-auto mt-4 sm:mt-6 px-2">
             Imagine your guests&apos; faces when they receive something they&apos;ve never seen before...
           </p>
 
           {/* Grid Layout */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8 w-full max-w-4xl mx-auto mt-16 px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8 w-full max-w-4xl mx-auto mt-10 sm:mt-16 px-1 sm:px-4">
             
             {/* Left Column - Traditional */}
             <div className="flex flex-col gap-4">
@@ -101,24 +101,24 @@ export function IncludedFeatures() {
       </section>
 
       {/* Section 2: Our Story */}
-      <section id="our-story" className="bg-[#EBE7E0] pb-24 px-4 md:px-8 w-full flex flex-col items-center">
+      <section id="our-story" className="bg-[#EBE7E0] pb-16 sm:pb-24 px-4 md:px-8 w-full flex flex-col items-center">
         <div className="max-w-3xl mx-auto w-full flex flex-col items-center">
           
           {/* Divider Line */}
-          <div className="w-full max-w-4xl border-t border-[#D4C4B7]/60 mb-24" />
+          <div className="w-full max-w-4xl border-t border-[#D4C4B7]/60 mb-14 sm:mb-24" />
 
           {/* Header */}
-          <span className="text-[10px] tracking-widest uppercase text-[#7A7571] text-center mb-4 font-bold font-sans">
+          <span className="text-[10px] tracking-widest uppercase text-[#7A7571] text-center mb-3 sm:mb-4 font-bold font-sans">
             OUR STORY
           </span>
-          <h2 className="text-4xl font-serif text-[#5C2C35] text-center font-light">
+          <h2 className="text-[1.85rem] sm:text-4xl font-serif text-[#5C2C35] text-center font-light">
             Do you know our story?
           </h2>
-          <div className="w-12 h-[1px] bg-[#D4C4B7] mx-auto mt-6 mb-12" />
+          <div className="w-12 h-[1px] bg-[#D4C4B7] mx-auto mt-5 sm:mt-6 mb-8 sm:mb-12" />
 
           {/* Story Content */}
-          <div className="max-w-2xl mx-auto flex flex-col gap-8 text-center px-4">
-            <p className="text-[15px] font-sans font-light leading-relaxed text-[#7A7571]">
+          <div className="max-w-2xl mx-auto flex flex-col gap-5 sm:gap-8 text-center px-2 sm:px-4">
+            <p className="text-[13.5px] sm:text-[15px] font-sans font-light leading-relaxed text-[#7A7571]">
               LUXURY Invitation was born from a &ldquo;yes, I do&rdquo;. When we were planning our own wedding, we realized how difficult it was to find digital invitations that matched the aesthetic we had built in our minds. Everything was either too technical, too generic, or lacked that magical personal touch.
             </p>
             <p className="text-[15px] font-sans font-light leading-relaxed text-[#7A7571]">

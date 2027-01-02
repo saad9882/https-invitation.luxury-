@@ -60,11 +60,11 @@ export function HowItWorks() {
   const { language } = useLanguage();
 
   return (
-    <section id="how-it-works" className="bg-[#EBE7E0] border-t border-[#D4C4B7] py-24 w-full">
+    <section id="how-it-works" className="bg-[#EBE7E0] border-t border-[#D4C4B7] py-14 sm:py-24 w-full">
       <div className="max-w-4xl mx-auto w-full">
         {/* Section Header */}
-        <div className="text-center mb-16 px-4">
-          <h2 className="text-4xl md:text-5xl font-serif font-light text-[#5C2C35] leading-tight">
+        <div className="text-center mb-10 sm:mb-16 px-4">
+          <h2 className="text-[1.85rem] sm:text-4xl md:text-5xl font-serif font-light text-[#5C2C35] leading-tight">
             {language === "fr" ? (
               <>
                 Comment nous créons la <span className="italic">magie ensemble</span>
@@ -78,12 +78,12 @@ export function HowItWorks() {
         </div>
 
         {/* Timeline Container Layout */}
-        <div className="max-w-2xl mx-auto relative px-6 z-10">
+        <div className="max-w-2xl mx-auto relative px-4 sm:px-6 z-10">
           {/* The Connecting Line */}
-          <div className="absolute left-[49px] md:left-[54px] top-0 bottom-0 w-[1px] bg-[#D4C4B7] -z-10" />
+          <div className="absolute left-[41px] sm:left-[49px] md:left-[54px] top-0 bottom-0 w-[1px] bg-[#D4C4B7] -z-10" />
 
           {/* Timeline Steps */}
-          <div className="flex flex-col gap-12 relative z-10">
+          <div className="flex flex-col gap-9 sm:gap-12 relative z-10">
             {STEPS.map((step, idx) => (
               <motion.div
                 key={idx}
@@ -91,22 +91,22 @@ export function HowItWorks() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
-                className="flex flex-row gap-6 md:gap-10 items-start"
+                className="flex flex-row gap-4 sm:gap-6 md:gap-10 items-start"
               >
                 {/* Left Side: Icon Container */}
-                <div className="w-[50px] h-[50px] md:w-[60px] md:h-[60px] rounded-full flex-shrink-0 flex items-center justify-center bg-[#EBE7E0] border border-[#D4C4B7] shadow-sm select-none">
+                <div className="w-[44px] h-[44px] sm:w-[50px] sm:h-[50px] md:w-[60px] md:h-[60px] rounded-full flex-shrink-0 flex items-center justify-center bg-[#EBE7E0] border border-[#D4C4B7] shadow-sm select-none">
                   {step.icon}
                 </div>
 
                 {/* Right Side: Text Content */}
-                <div className="flex-1 text-left pt-2.5">
-                  <span className="text-xs font-sans font-bold tracking-widest text-[#D4A574] mb-2 uppercase block">
+                <div className="flex-1 text-left pt-1 sm:pt-2.5 min-w-0">
+                  <span className="text-[10.5px] sm:text-xs font-sans font-bold tracking-widest text-[#D4A574] mb-1.5 sm:mb-2 uppercase block">
                     {language === "fr" ? step.labelFr : step.labelEn}
                   </span>
-                  <h3 className="text-2xl font-serif text-[#5C2C35] mb-3 font-normal">
+                  <h3 className="text-xl sm:text-2xl font-serif text-[#5C2C35] mb-2 sm:mb-3 font-normal">
                     {language === "fr" ? step.titleFr : step.titleEn}
                   </h3>
-                  <p className="text-base font-sans text-[#7A7571] leading-relaxed">
+                  <p className="text-sm sm:text-base font-sans text-[#7A7571] leading-relaxed">
                     {language === "fr" ? step.bodyFr : step.bodyEn}
                   </p>
                 </div>

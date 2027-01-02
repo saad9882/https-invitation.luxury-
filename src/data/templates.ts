@@ -12,20 +12,13 @@ export type SaveTheDateEdition = "3d" | "limited";
 export interface TemplateSummary {
   id: string;
   name: string;
+  folderName: string;
   tier: TemplateTier;
   phoneImage: string;
   cardImage: string;
   envelopeImage: string;
   demoUrl: string | null;
-  artVariant?:
-    | "mother-of-pearl"
-    | "embroidered-garden"
-    | "day-and-night"
-    | "fresco"
-    | "atelier-minimal"
-    | "palais-dore"
-    | "villa-como"
-    | "chateau-lumiere";
+  artVariant?: "mother-of-pearl" | "embroidered-garden" | "fresco" | "m-and-s";
   hasNotchCard?: boolean;
   description?: string;
   descriptionEn?: string;
@@ -61,9 +54,17 @@ export interface SaveTheDateTemplate {
 
 const DEFAULT_ENVELOPE_FALLBACK = "/image/luxury_envelope_bg.png";
 
+/**
+ * Exactly the 4 real invitation templates present in public/demos:
+ * 1. template_3 (Mother of Pearl)
+ * 2. template_1 (Embroidered Garden)
+ * 3. template2  (Fresco)
+ * 4. M&S        (M&S Botanical Blush)
+ */
 const TEMPLATES_RAW: Array<Omit<TemplateSummary, "cardImage"> & { cardImage?: string }> = [
   {
     id: "mother-of-pearl",
+    folderName: "template_3",
     name: "Mother of Pearl",
     tier: "essential",
     demoUrl: "/demos/template_3/index.html",
@@ -81,6 +82,7 @@ const TEMPLATES_RAW: Array<Omit<TemplateSummary, "cardImage"> & { cardImage?: st
   },
   {
     id: "embroidered-garden",
+    folderName: "template_1",
     name: "Embroidered Garden",
     tier: "premium",
     demoUrl: "/demos/template_1/index.html",
@@ -98,24 +100,8 @@ const TEMPLATES_RAW: Array<Omit<TemplateSummary, "cardImage"> & { cardImage?: st
     isNew: false,
   },
   {
-    id: "day-and-night",
-    name: "Day & Night",
-    tier: "premium",
-    demoUrl: "/demos/template_3/index.html",
-    artVariant: "day-and-night",
-    tag: "CLASSIC",
-    category: "CLASSIC",
-    categoryLabelEn: "CLASSIC",
-    categoryLabelFr: "CLASSIQUE",
-    description: "Du soleil doré de l'après-midi à la magie d'une nuit étoilée.",
-    descriptionEn: "From day to night",
-    phoneImage: "/demos/template_3/assets/display.png",
-    envelopeImage: "/demos/template_3/assets/display.png",
-    cardImage: "/demos/template_3/assets/display.png",
-    isNew: false,
-  },
-  {
     id: "fresco",
+    folderName: "template2",
     name: "Fresco",
     tier: "essential",
     demoUrl: "/demos/template2/index.html",
@@ -132,71 +118,21 @@ const TEMPLATES_RAW: Array<Omit<TemplateSummary, "cardImage"> & { cardImage?: st
     isNew: false,
   },
   {
-    id: "atelier-minimal",
-    name: "Atelier Minimal",
-    tier: "essential",
-    demoUrl: "/demos/template2/index.html",
-    artVariant: "atelier-minimal",
-    tag: "MINIMAL",
-    category: "MINIMAL",
-    categoryLabelEn: "MINIMAL",
-    categoryLabelFr: "ÉPURÉ",
-    description: "Typographie éditoriale épurée sur papier coton texturé.",
-    descriptionEn: "Quiet architectural typography on fine cotton paper",
-    phoneImage: "/demos/template2/assets/front.png",
-    envelopeImage: "/demos/template2/assets/front.png",
-    cardImage: "/demos/template2/assets/front.png",
-    isNew: false,
-  },
-  {
-    id: "palais-dore",
-    name: "Palais Doré",
+    id: "m-and-s",
+    folderName: "M&S",
+    name: "M&S Botanical Blush",
     tier: "premium",
-    demoUrl: "/demos/template_1/index.html",
-    artVariant: "palais-dore",
-    tag: "CULTURAL",
+    demoUrl: "/demos/M%26S/index.html",
+    artVariant: "m-and-s",
+    tag: "FLORAL",
     category: "CULTURAL",
-    categoryLabelEn: "CULTURAL · CLASSIC",
-    categoryLabelFr: "CULTUREL · CLASSIQUE",
-    description: "Arches royales sculptées, filigranes dorés et fleurs de lotus.",
-    descriptionEn: "Sculpted royal arches and antique gold filigree",
-    phoneImage: "/image/templates/palais-dore-phone.jpg",
-    envelopeImage: "/demos/save-the-dates/muslim.png",
-    cardImage: "/demos/save-the-dates/muslim.png",
-    isNew: true,
-  },
-  {
-    id: "villa-como",
-    name: "Villa Como",
-    tier: "essential",
-    demoUrl: "/demos/template2/index.html",
-    artVariant: "villa-como",
-    tag: "DESTINATION",
-    category: "DESTINATION",
-    categoryLabelEn: "DESTINATION · MINIMAL",
-    categoryLabelFr: "DESTINATION · ÉPURÉ",
-    description: "Jardins de cyprès au bord du lac de Côme et lignes pures.",
-    descriptionEn: "Lakeside cypress gardens and quiet Italian luxury",
-    phoneImage: "/demos/template2/assets/front.png",
-    envelopeImage: "/demos/template2/assets/front.png",
-    cardImage: "/demos/template2/assets/front.png",
-    isNew: false,
-  },
-  {
-    id: "chateau-lumiere",
-    name: "Château Lumière",
-    tier: "premium",
-    demoUrl: "/demos/template_1/index.html",
-    artVariant: "chateau-lumiere",
-    tag: "ROMANTIC",
-    category: "FLORAL",
-    categoryLabelEn: "CLASSIC · FLORAL",
-    categoryLabelFr: "CLASSIQUE · FLORAL",
-    description: "Architecture parisienne classique et roses de jardin poudrées.",
-    descriptionEn: "Romantic French château with blush garden roses",
-    phoneImage: "/demos/template_3/assets/envelope.png",
-    envelopeImage: "/demos/template_1/welcome1.png",
-    cardImage: "/demos/template_1/welcome1.png",
+    categoryLabelEn: "FLORAL · CULTURAL",
+    categoryLabelFr: "FLORAL · CULTUREL",
+    description: "Aquarelle d'hortensias roses, lueurs dorées et papillons poétiques.",
+    descriptionEn: "Watercolor blush hydrangeas, golden sunbeams and delicate butterflies",
+    phoneImage: "/demos/M%26S/background.png",
+    envelopeImage: "/demos/M%26S/background.png",
+    cardImage: "/demos/M%26S/background.png",
     isNew: true,
   },
 ];
@@ -208,62 +144,6 @@ export const TEMPLATES: TemplateSummary[] = TEMPLATES_RAW.map((t) => ({
 }));
 
 export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
-  {
-    id: "imperial-winter",
-    name: "Imperial Winter",
-    coupleNames: "Lucía & Felipe",
-    description: "Velours bordeaux profond, médaillon doré baroque et sapin illuminé.",
-    descriptionEn: "Deep burgundy velvet with antique gold oval frame and winter pine.",
-    phoneImage: "/demos/save-the-dates/bridgerton.png",
-    artVariant: "imperial-winter",
-    editionType: "limited",
-    badge: "LIMITED EDITION",
-    tag: "WINTER",
-    category: "DESTINATION",
-    price: 75,
-  },
-  {
-    id: "chateau-winter",
-    name: "Château Winter",
-    coupleNames: "Clara & Nour",
-    description: "Draperies de soie crème, ruban de velours rouge et allée enneigée.",
-    descriptionEn: "Pleated ivory curtains, crimson velvet bow and snowy chateau aisle.",
-    phoneImage: "/demos/save-the-dates/france.png",
-    artVariant: "chateau-winter",
-    editionType: "limited",
-    badge: "LIMITED EDITION",
-    tag: "DESTINATION",
-    category: "DESTINATION",
-    price: 75,
-  },
-  {
-    id: "starlight-noel",
-    name: "Starlight Noel",
-    coupleNames: "Camila & James",
-    description: "Nuit étoilée bleu minuit sur la ville illuminée sous la neige.",
-    descriptionEn: "Starry midnight city skyline under gentle snowfall and warm lights.",
-    phoneImage: "/demos/save-the-dates/global.png",
-    artVariant: "starlight-noel",
-    editionType: "limited",
-    badge: "LIMITED EDITION",
-    tag: "DESTINATION",
-    category: "DESTINATION",
-    price: 75,
-  },
-  {
-    id: "london-carousel",
-    name: "London Carousel",
-    coupleNames: "Sophia & Tom",
-    description: "Crépuscule londonien violet-prune, architecture géorgienne et carrousel doré.",
-    descriptionEn: "Twilight London Georgian square with glowing vintage carousel.",
-    phoneImage: "/demos/save-the-dates/france.png",
-    artVariant: "london-carousel",
-    editionType: "limited",
-    badge: "LIMITED EDITION",
-    tag: "DESTINATION",
-    category: "DESTINATION",
-    price: 75,
-  },
   {
     id: "orangerie-3d",
     name: "Orangerie de Paris 3D",
@@ -316,6 +196,62 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
     artVariant: "chateau-3d",
     editionType: "3d",
     badge: "3D POP-UP",
+    tag: "DESTINATION",
+    category: "DESTINATION",
+    price: 75,
+  },
+  {
+    id: "imperial-winter",
+    name: "Imperial Winter",
+    coupleNames: "Lucía & Felipe",
+    description: "Velours bordeaux profond, médaillon doré baroque et sapin illuminé.",
+    descriptionEn: "Deep burgundy velvet with antique gold oval frame and winter pine.",
+    phoneImage: "/demos/save-the-dates/bridgerton.png",
+    artVariant: "imperial-winter",
+    editionType: "limited",
+    badge: "LIMITED EDITION",
+    tag: "WINTER",
+    category: "DESTINATION",
+    price: 75,
+  },
+  {
+    id: "chateau-winter",
+    name: "Château Winter",
+    coupleNames: "Clara & Nour",
+    description: "Draperies de soie crème, ruban de velours rouge et allée enneigée.",
+    descriptionEn: "Pleated ivory curtains, crimson velvet bow and snowy chateau aisle.",
+    phoneImage: "/demos/save-the-dates/france.png",
+    artVariant: "chateau-winter",
+    editionType: "limited",
+    badge: "LIMITED EDITION",
+    tag: "DESTINATION",
+    category: "DESTINATION",
+    price: 75,
+  },
+  {
+    id: "starlight-noel",
+    name: "Starlight Noel",
+    coupleNames: "Camila & James",
+    description: "Nuit étoilée bleu minuit sur la ville illuminée sous la neige.",
+    descriptionEn: "Starry midnight city skyline under gentle snowfall and warm lights.",
+    phoneImage: "/demos/save-the-dates/global.png",
+    artVariant: "starlight-noel",
+    editionType: "limited",
+    badge: "LIMITED EDITION",
+    tag: "WINTER",
+    category: "DESTINATION",
+    price: 75,
+  },
+  {
+    id: "london-carousel",
+    name: "London Carousel",
+    coupleNames: "Sophia & Tom",
+    description: "Crépuscule londonien violet-prune, architecture géorgienne et carrousel doré.",
+    descriptionEn: "Twilight London Georgian square with glowing vintage carousel.",
+    phoneImage: "/demos/save-the-dates/france.png",
+    artVariant: "london-carousel",
+    editionType: "limited",
+    badge: "LIMITED EDITION",
     tag: "DESTINATION",
     category: "DESTINATION",
     price: 75,
@@ -374,12 +310,22 @@ export const SAVE_THE_DATES: SaveTheDateTemplate[] = [
   },
 ];
 
-// Legacy aliases so existing links/DB records using template_3 / template_1 / template2 stay valid
+// Map both friendly slug IDs and folder names cleanly
 const LEGACY_MAP: Record<string, string> = {
   template_3: "mother-of-pearl",
   template_1: "embroidered-garden",
   template2: "fresco",
+  "M&S": "m-and-s",
+  "M%26S": "m-and-s",
+  m_and_s: "m-and-s",
 };
+
+export function resolveTemplateFolder(templateId: string): string {
+  const tpl = getTemplateById(templateId);
+  if (tpl && tpl.folderName) return tpl.folderName;
+  if (templateId === "m-and-s" || templateId === "M%26S") return "M&S";
+  return templateId || "template_3";
+}
 
 export function getTemplateById(id: string): TemplateSummary | undefined {
   const resolvedId = LEGACY_MAP[id] || id;
@@ -390,6 +336,7 @@ export function getTemplateById(id: string): TemplateSummary | undefined {
   if (stdTemplate) {
     return {
       id: stdTemplate.id,
+      folderName: "template_3",
       name: stdTemplate.name,
       tier: "essential",
       phoneImage: stdTemplate.phoneImage,

@@ -191,18 +191,18 @@ export function EssentialVsPremium() {
   return (
     <section
       id="essential-vs-premium"
-      className="bg-white py-20 sm:py-24 px-5 sm:px-10 lg:px-14 border-t border-[#EFE9E1] text-[#221D1C]"
+      className="bg-white py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14 border-t border-[#EFE9E1] text-[#221D1C]"
     >
       <div className="max-w-[1280px] mx-auto w-full">
-        {/* TOP METADATA ROW (Matches 3rd Reference Image) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A807B]">
+        {/* TOP METADATA ROW */}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[9.5px] sm:text-[10px] font-semibold tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#8A807B]">
           <span>{isFr ? "ESSENTIEL OU PREMIUM ?" : "ESSENTIAL OR PREMIUM?"}</span>
           <span>{isFr ? "EXEMPLE RÉEL · MODÈLE PLAGE" : "REAL EXAMPLE · BEACH DESIGN"}</span>
         </div>
 
-        {/* SECTION TITLE & DESCRIPTION (Matches 3rd Reference Image) */}
-        <div className="mt-4 max-w-[540px]">
-          <h2 className="font-serif italic font-normal text-4xl sm:text-[3.1rem] text-[#221D1C] leading-[1.06]">
+        {/* SECTION TITLE & DESCRIPTION */}
+        <div className="mt-3.5 sm:mt-4 max-w-[540px]">
+          <h2 className="font-serif italic font-normal text-[1.95rem] sm:text-4xl lg:text-[3.1rem] text-[#221D1C] leading-[1.08]">
             {isFr ? (
               <>
                 Même modèle. Deux niveaux
@@ -225,30 +225,30 @@ export function EssentialVsPremium() {
           </p>
         </div>
 
-        {/* COMPARISON CARDS GRID (Matches 3rd Reference Image) */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-11 items-center gap-8 lg:gap-4">
+        {/* COMPARISON CARDS GRID (Stacked Cleanly on Mobile, Side-by-Side on Desktop) */}
+        <div className="mt-9 sm:mt-12 grid grid-cols-1 lg:grid-cols-11 items-center gap-6 lg:gap-4">
           {/* LEFT: ESSENTIAL · €175 */}
           <div className="lg:col-span-5 flex flex-col">
             <div>
               <span className="inline-block rounded-full border border-[#DFD8CE] bg-white px-3.5 py-1 text-[9.5px] font-semibold tracking-[0.14em] uppercase text-[#5E5450]">
                 {isFr ? "ESSENTIEL · 175€" : "ESSENTIAL · €175"}
               </span>
-              <h3 className="font-serif italic font-normal text-[24px] text-[#221D1C] mt-3 leading-snug">
+              <h3 className="font-serif italic font-normal text-[21px] sm:text-[24px] text-[#221D1C] mt-2.5 sm:mt-3 leading-snug">
                 {isFr ? "Le modèle tel quel" : "The design as it is"}
               </h3>
-              <p className="text-[12.5px] text-[#7A716D] mt-1 mb-5">
+              <p className="text-[12px] sm:text-[12.5px] text-[#7A716D] mt-1 mb-4 sm:mb-5">
                 {isFr
                   ? "Vos prénoms, votre date et vos détails sur le design de collection."
                   : "Your names, date and details on the collection design."}
               </p>
             </div>
 
-            <div className="bg-[#E6E1D7] rounded-[20px] p-6 sm:p-8 flex items-center justify-center min-h-[430px] sm:min-h-[480px]">
+            <div className="bg-[#E6E1D7] rounded-[18px] sm:rounded-[20px] p-5 sm:p-8 flex items-center justify-center min-h-[370px] sm:min-h-[460px]">
               <RealisticIPhone
                 size="medium"
                 dynamicIslandSize="md"
                 shadowStyle="studio-left"
-                className="w-[210px] sm:w-[236px] aspect-[9/19.2]"
+                className="w-[186px] xs:w-[200px] sm:w-[236px] aspect-[9/19.2]"
               >
                 <EssentialBeachScreen />
               </RealisticIPhone>
@@ -256,12 +256,12 @@ export function EssentialVsPremium() {
           </div>
 
           {/* CENTER CONNECTOR */}
-          <div className="lg:col-span-1 flex flex-col items-center justify-center text-center py-2">
-            <span className="text-[9px] font-bold tracking-[0.16em] uppercase text-[#A47949] leading-[1.45] max-w-[120px]">
+          <div className="lg:col-span-1 flex flex-col items-center justify-center text-center py-1 sm:py-2">
+            <span className="text-[9px] font-bold tracking-[0.15em] uppercase text-[#A47949] leading-[1.45] max-w-[140px]">
               {isFr ? "REPENSÉ POUR VOTRE MARIAGE" : "REDESIGNED FOR YOUR WEDDING"}
             </span>
             <ArrowRight className="hidden lg:block w-5 h-5 text-[#A47949] mt-2.5" strokeWidth={1.75} />
-            <ArrowDown className="lg:hidden w-5 h-5 text-[#A47949] mt-2" strokeWidth={1.75} />
+            <ArrowDown className="lg:hidden w-5 h-5 text-[#A47949] mt-1.5" strokeWidth={1.75} />
           </div>
 
           {/* RIGHT: PREMIUM · €575 */}
@@ -270,22 +270,22 @@ export function EssentialVsPremium() {
               <span className="inline-block rounded-full bg-[#B48148] text-white px-3.5 py-1 text-[9.5px] font-semibold tracking-[0.14em] uppercase">
                 {isFr ? "PREMIUM · 575€" : "PREMIUM · €575"}
               </span>
-              <h3 className="font-serif italic font-normal text-[24px] text-[#221D1C] mt-3 leading-snug">
+              <h3 className="font-serif italic font-normal text-[21px] sm:text-[24px] text-[#221D1C] mt-2.5 sm:mt-3 leading-snug">
                 {isFr ? "Redessiné autour de votre mariage" : "Redrawn around your wedding"}
               </h3>
-              <p className="text-[12.5px] text-[#7A716D] mt-1 mb-5">
+              <p className="text-[12px] sm:text-[12.5px] text-[#7A716D] mt-1 mb-4 sm:mb-5">
                 {isFr
                   ? "Le même modèle, avec votre lieu, vos couleurs et vos langues."
                   : "Same design, now with your venue, your colours and your languages."}
               </p>
             </div>
 
-            <div className="bg-[#E6E1D7] rounded-[20px] p-6 sm:p-8 flex items-center justify-center min-h-[430px] sm:min-h-[480px] ring-1 ring-[#C79B63]/70 ring-offset-4 ring-offset-white">
+            <div className="bg-[#E6E1D7] rounded-[18px] sm:rounded-[20px] p-5 sm:p-8 flex items-center justify-center min-h-[370px] sm:min-h-[460px] ring-1 ring-[#C79B63]/70 ring-offset-2 sm:ring-offset-4 ring-offset-white">
               <RealisticIPhone
                 size="medium"
                 dynamicIslandSize="md"
                 shadowStyle="studio-left"
-                className="w-[210px] sm:w-[236px] aspect-[9/19.2]"
+                className="w-[186px] xs:w-[200px] sm:w-[236px] aspect-[9/19.2]"
               >
                 <PremiumBeachScreen
                   lang={previewLang}

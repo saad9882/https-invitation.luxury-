@@ -218,7 +218,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative w-full py-24 md:py-32 overflow-hidden flex flex-col items-center"
+      className="relative w-full py-16 sm:py-24 md:py-32 overflow-hidden flex flex-col items-center"
       style={{
         background: "linear-gradient(180deg, #2a1218 0%, #1a0d10 55%, #120a0b 100%)",
       }}
@@ -257,7 +257,7 @@ export function Testimonials() {
         {/* Section Header */}
         <h2
           style={{ fontFamily: "var(--font-accent)" }}
-          className="text-center italic text-4xl md:text-5xl text-white mb-12 z-10 font-medium max-w-4xl px-4 leading-normal"
+          className="text-center italic text-[1.85rem] sm:text-4xl md:text-5xl text-white mb-9 sm:mb-12 z-10 font-medium max-w-4xl px-2 sm:px-4 leading-snug sm:leading-normal"
         >
           {language === "fr" ? "Dans chaque détail, une histoire qui mérite d'être racontée" : "In every detail, a story worth telling"}
         </h2>

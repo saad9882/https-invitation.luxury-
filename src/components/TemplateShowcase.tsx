@@ -198,8 +198,8 @@ function IPhoneDeviceFrame({
     <div
       className={`relative flex-shrink-0 transition-all duration-300 ${
         expanded
-          ? "w-[330px] sm:w-[375px] h-[680px] sm:h-[760px]"
-          : "w-[296px] sm:w-[336px] h-[615px] sm:h-[695px]"
+          ? "w-[min(86vw,365px)] aspect-[9/19.2] max-h-[86vh]"
+          : "w-[min(78vw,328px)] aspect-[9/19.2]"
       }`}
     >
       {/* Ambient soft drop shadow */}
@@ -336,7 +336,7 @@ export function TemplateShowcase({ template }: TemplateShowcaseProps) {
     <div className="min-h-screen bg-white text-[#221D1C] flex flex-col font-sans">
       <Navbar />
 
-      <main className="flex-1 pt-28 sm:pt-32 pb-20 px-5 sm:px-8 md:px-12">
+      <main className="flex-1 pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-8 md:px-12">
         <div className="max-w-7xl mx-auto w-full">
           {/* BREADCRUMB */}
           <nav
@@ -357,7 +357,7 @@ export function TemplateShowcase({ template }: TemplateShowcaseProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* LEFT COLUMN: Mandatory Realistic Interactive iPhone Preview */}
             <div className="lg:col-span-7">
-              <div className="relative bg-[#FAF8F5] border border-[#EFEAE2] rounded-[24px] py-10 sm:py-12 px-4 sm:px-10 flex flex-col items-center justify-center min-h-[700px] sm:min-h-[780px]">
+              <div className="relative bg-[#FAF8F5] border border-[#EFEAE2] rounded-[20px] sm:rounded-[24px] py-10 sm:py-12 px-3 sm:px-10 flex flex-col items-center justify-center min-h-[480px] sm:min-h-[680px]">
                 {/* Top-left INTERACTIVE DEMO Pill */}
                 <span className="absolute top-5 left-5 z-20 bg-white border border-[#E6DFD5] rounded-full px-3.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#5F5854] shadow-xs">
                   {isFr ? "DÉMO INTERACTIVE" : "INTERACTIVE DEMO"}
@@ -449,7 +449,7 @@ export function TemplateShowcase({ template }: TemplateShowcaseProps) {
               {/* Italic Serif Title */}
               <h1
                 style={{ fontFamily: "var(--font-display)" }}
-                className="text-4xl sm:text-5xl italic font-normal text-[#221D1C] mt-1 leading-[1.08]"
+                className="text-3xl sm:text-4xl lg:text-5xl italic font-normal text-[#221D1C] mt-1 leading-[1.08]"
               >
                 {template.name}
               </h1>

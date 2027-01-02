@@ -28,16 +28,16 @@ export function Footer() {
   const links = language === "fr" ? LINKS_FR : LINKS_EN;
 
   return (
-    <footer className="pb-12 px-8 pt-20 bg-[#FBF9F6] border-t border-[#D4C4B7]">
+    <footer className="pb-12 px-4 sm:px-8 pt-14 sm:pt-20 bg-[#FBF9F6] border-t border-[#D4C4B7]">
       <div className="container flex flex-col mx-auto">
-        <div className="flex !w-full py-16 mb-12 flex-col justify-center !items-center bg-[#F0EBE1] border border-[#D4C4B7] max-w-6xl mx-auto rounded-[2px] p-6 text-center">
+        <div className="flex !w-full py-10 sm:py-16 mb-10 sm:mb-12 flex-col justify-center !items-center bg-[#F0EBE1] border border-[#D4C4B7] max-w-6xl mx-auto rounded-[2px] p-5 sm:p-6 text-center">
           <h3
-            className="text-3xl md:text-4xl text-[#2A2726] font-serif font-bold tracking-normal mb-4"
+            className="text-2xl sm:text-3xl md:text-4xl text-[#2A2726] font-serif font-bold tracking-normal mb-3 sm:mb-4"
           >
             {language === "fr" ? "Concevez votre faire-part de mariage sur-mesure dès aujourd'hui" : "Design Your Bespoke Wedding Invitation Today"}
           </h3>
           <p
-            className="text-[#7A7571] md:w-7/12 text-center mb-8 font-sans text-base max-w-xl"
+            className="text-[#7A7571] md:w-7/12 text-center mb-6 sm:mb-8 font-sans text-sm sm:text-base max-w-xl"
           >
             {language === "fr" 
               ? "Créez une expérience numérique 3D immersive et inoubliable pour vos invités avec de magnifiques animations et des mises à jour RSVP en direct." 
