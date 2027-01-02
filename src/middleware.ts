@@ -71,6 +71,6 @@ export const config = {
      * - image (images directory)
      * - favicon.ico (favicon file)
      */
-    "/((?!api|_next/static|_next/image|demos|fonts|image|favicon.ico).*)",
+    "/((?!api|_next/static|_next/image|demos|fonts|image|favicon.ico|favicon.png|robots.txt|sitemap.xml).*)",
   ],
 };

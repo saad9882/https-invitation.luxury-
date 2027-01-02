@@ -6,7 +6,7 @@ import { Check, Heart, Search } from "lucide-react";
 import { TEMPLATES, TemplateSummary } from "@/data/templates";
 import { useLanguage } from "@/lib/LanguageContext";
 import { RealisticIPhone } from "@/components/RealisticIPhone";
-import { TemplatePhoneArt, TemplateOpenCardArt } from "@/components/TemplateCardArt";
+import { TemplatePhoneArt } from "@/components/TemplateCardArt";
 
 type FilterCategory =
   | "ALL"
@@ -29,14 +29,14 @@ const FEATURE_PILLS_EN = [
   "PERSONALISED RSVP",
   "READY IN 7 DAYS",
   "PERSONALISED ENVELOPE, INCLUDED FREE",
-  "ANY LANGUAGE IN THE WORLD",
+  "ENGLISH & FRENCH",
 ];
 
 const FEATURE_PILLS_FR = [
   "RSVP PERSONNALISÉ",
   "PRÊT EN 7 JOURS",
   "ENVELOPPE PERSONNALISÉE OFFERTE",
-  "TOUTES LES LANGUES DU MONDE",
+  "ANGLAIS & FRANÇAIS",
 ];
 
 interface TemplateGalleryProps {
@@ -310,10 +310,9 @@ function InvitationGridCard({
           />
         </button>
 
-        {/* SIDE-BY-SIDE: REALISTIC iPHONE (LEFT) + OPEN INVITATION CARD (RIGHT) */}
-        <div className="w-full h-full flex items-center justify-center gap-2.5 sm:gap-3.5 pt-2">
-          {/* Left: Photorealistic iPhone Mockup */}
-          <div className="w-[41%] aspect-[9/19.2] flex-shrink-0 transition-transform duration-300 group-hover:-translate-y-1">
+        {/* CENTERED REALISTIC iPHONE MOCKUP */}
+        <div className="w-full h-full flex items-center justify-center pt-1">
+          <div className="w-[48%] xs:w-[46%] sm:w-[47%] aspect-[9/19.2] flex-shrink-0 transition-transform duration-300 group-hover:-translate-y-1">
             <RealisticIPhone
               size="compact"
               dynamicIslandSize="sm"
@@ -323,11 +322,6 @@ function InvitationGridCard({
             >
               <TemplatePhoneArt tpl={tpl} />
             </RealisticIPhone>
-          </div>
-
-          {/* Right: Open Physical-Style Vertical Invitation Card */}
-          <div className="relative w-[42%] aspect-[9/19.2] rounded-[9px] bg-[#FAF7F0] shadow-[-10px_14px_22px_-6px_rgba(38,31,24,0.24)] overflow-hidden flex-shrink-0 border border-black/[0.06] transition-transform duration-300 group-hover:-translate-y-1">
-            <TemplateOpenCardArt tpl={tpl} />
           </div>
         </div>
       </div>

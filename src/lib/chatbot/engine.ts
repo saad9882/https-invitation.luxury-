@@ -437,12 +437,12 @@ You can preview live demos for free before paying, and apply code **SUMMER15** f
     };
   }
 
-  // 9. Languages & RTL Support
-  if (/\b(language|languages|langue|langues|french|français|francais|english|anglais|arabic|arabe|rtl|bilingual|bilingue|multilingual|multilingue|translate|traduire)\b/i.test(lower)) {
+  // 9. Languages Support (English & French)
+  if (/\b(language|languages|langue|langues|french|français|francais|english|anglais|bilingual|bilingue|multilingual|multilingue|translate|traduire)\b/i.test(lower)) {
     return {
       reply: isFr
-        ? "Chaque faire-part Essentiel (175€) et Premium (575€) inclut **2 langues au choix** (n'importe quelle langue au monde, y compris le français, l'anglais, l'arabe en mode RTL, l'espagnol, l'italien...), et Excellence (975€) prend en charge autant de langues que nécessaire. Vous pouvez également basculer l'interface du site et ce chat entre anglais et français."
-        : "Every Essential (€175) and Premium (€575) wedding invitation includes **2 languages of your choice** (any language in the world, including English, French, Arabic RTL, Spanish, Italian, etc.), and Excellence (€975) supports as many languages as your international guest list needs. You can also switch both our website and this chat between English and French anytime.",
+        ? "Le site et nos faire-part de mariage numériques sont disponibles en **anglais et en français** (2 langues incluses dans Essentiel à 175€ et Premium à 575€, ainsi que le support bilingue dans Excellence à 975€). Vous pouvez changer la langue du site et de cet assistant à tout moment depuis le sélecteur de langue dans la barre de navigation ou ci-dessus."
+        : "Our platform and digital wedding invitations support **English and French** (bilingual support included in Essential €175, Premium €575, and Excellence €975). You can switch both the website and this assistant between English and French anytime using the language selector in the navigation bar or above.",
       links: [
         { label: isFr ? "Comparer les formules" : "Compare Plans", href: "/pricing" },
         { label: isFr ? "Explorer les modèles" : "Explore Templates", href: "/templates" },

@@ -199,10 +199,10 @@ Note on free features & promotions: We do not offer a completely free invitation
 - Real-Time RSVP Dashboard: When guests open their link and submit their RSVP (attending/declining, guest names, dietary requirements, song requests, transport/accommodation needs, and a personal message), their response syncs directly to your Dashboard.`,
   });
 
-  // 6. Languages & International Support
+  // 6. Languages Support (English & French)
   docs.push({
     id: "kb_languages",
-    title: "Supported Languages & International Weddings",
+    title: "Supported Languages: English & French",
     category: "features",
     url: "/pricing",
     source: "codebase",
@@ -211,14 +211,13 @@ Note on free features & promotions: We do not offer a completely free invitation
       "languages",
       "french",
       "english",
+      "bilingual",
       "multilingual",
       "international",
       "translate",
       "translation",
-      "bilingual",
-      "world",
     ],
-    content: `The platform interface supports English (EN · EUR) and French (FR · EUR) via the globe switcher in the navigation bar. For your digital wedding invitations themselves, Essential and Premium each include 2 languages (any language in the world, such as English, French, Spanish, Italian, Arabic, Polish, etc.), and Excellence supports any number of languages needed for international guest lists.`,
+    content: `Our platform supports English and French via the language selector dropdown in the navigation bar (switching live without page reload). Wedding invitations under Essential (€175), Premium (€575), and Excellence (€975) include bilingual English & French support so couples and guests can celebrate in their preferred language.`,
   });
 
   // 7. Account Registration, Login & Dashboard Access

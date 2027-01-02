@@ -98,7 +98,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
         className="pointer-events-none absolute right-[10%] top-[20%] w-[360px] sm:w-[440px] h-[360px] sm:h-[440px] rounded-full bg-[#9D4052]/20 blur-[110px] z-[1]"
       />
 
-      <div className="relative z-20 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-14 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+      <div className="relative z-20 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-14 pt-24 sm:pt-28 lg:pt-[118px] pb-12 sm:pb-16 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8">
         {/* LEFT COLUMN: Clean Editorial Headline & CTA */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -163,6 +163,13 @@ export function Hero({ activeDemoUrl }: HeroProps) {
             )}
           </p>
 
+          {/* Language Availability Line */}
+          <p className="mt-3 text-[12.5px] sm:text-[13.5px] font-medium tracking-[0.01em] text-[#F5DCC2]/95 leading-[1.5]">
+            {isFr
+              ? "Disponible en anglais et en français – Célébrez votre amour dans votre langue."
+              : "Available in English & French – Celebrate your love in your language."}
+          </p>
+
           {/* CTA Buttons */}
           <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
             <button
@@ -192,7 +199,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
           className="lg:col-span-6 relative flex flex-col items-center justify-center w-full"
         >
           {/* Mode & Template Header Bar above Phone */}
-          <div className="mb-3.5 sm:mb-4 flex items-center justify-between w-full max-w-[300px] sm:max-w-[350px] gap-2">
+          <div className="mb-8 sm:mb-10 flex items-center justify-between w-full max-w-[300px] sm:max-w-[350px] gap-2 relative z-40">
             <div className="inline-flex items-center rounded-full bg-white/10 border border-white/15 p-0.5 backdrop-blur-sm">
               <button
                 type="button"
@@ -229,9 +236,9 @@ export function Hero({ activeDemoUrl }: HeroProps) {
             </Link>
           </div>
 
-          {/* Phone + Prev/Next Controls (Fluid Proportion on Mobile) */}
+          {/* Phone + Prev/Next Controls + 4 Bespoke Ornaments */}
           <div
-            className="relative flex items-center justify-center gap-2 sm:gap-5 w-full"
+            className="relative flex items-center justify-center gap-4 sm:gap-7 w-full"
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0]?.clientX ?? null;
             }}
@@ -250,69 +257,103 @@ export function Hero({ activeDemoUrl }: HeroProps) {
               type="button"
               onClick={goPrev}
               aria-label={isFr ? "Modèle précédent" : "Previous template"}
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
+              className="relative z-40 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
             >
               <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
-            <RealisticIPhone
-              size="hero"
-              variant="black-titanium"
-              dynamicIslandSize="lg"
-              className="w-[214px] xs:w-[234px] sm:w-[268px] md:w-[286px] aspect-[9/19.2]"
-            >
-              {viewMode === "live" ? (
-                <iframe
-                  key={`${currentTemplate.id}-${currentIframeSrc}`}
-                  id="hero-template-iframe"
-                  src={currentIframeSrc}
-                  onLoad={handleIframeLoad}
-                  className="w-full h-full border-0 block bg-white"
-                  title={`${currentTemplate.name} Interactive Wedding Invitation`}
-                />
-              ) : (
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setViewMode("live")}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setViewMode("live");
-                    }
-                  }}
-                  className="relative w-full h-full cursor-pointer group"
-                >
-                  {activeIndex === 0 ? (
-                    <img
-                      src="/image/hero/lace-bow-invitation.jpg"
-                      alt="Mother of Pearl silk & lace cover"
-                      className="w-full h-full object-cover block"
-                    />
-                  ) : (
-                    <TemplatePhoneArt tpl={currentTemplate} />
-                  )}
-                  <div className="absolute inset-x-0 bottom-8 sm:bottom-10 flex justify-center pointer-events-none">
-                    <span className="bg-white/95 text-[#3E1820] text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.14em] px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg">
-                      {isFr ? "Toucher pour explorer →" : "Tap to explore live →"}
-                    </span>
+            <div className="relative inline-flex items-center justify-center">
+              {/* Top-left: Engraved Swan */}
+              <img
+                src="/image/swan.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -top-7 -left-8 xs:-top-8 xs:-left-10 sm:-top-11 sm:-left-14 z-30 w-[56px] xs:w-[64px] sm:w-[92px] h-auto -rotate-[6deg] drop-shadow-[0_14px_24px_rgba(0,0,0,0.34)]"
+              />
+
+              {/* Top-right: Gold Venetian Masquerade Mask */}
+              <img
+                src="/image/face.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -top-7 -right-7 xs:-top-8 xs:-right-9 sm:-top-11 sm:-right-14 z-30 w-[56px] xs:w-[64px] sm:w-[90px] h-auto rotate-[10deg] drop-shadow-[0_14px_24px_rgba(0,0,0,0.36)]"
+              />
+
+              {/* Bottom-left: Burgundy Lace Bow */}
+              <img
+                src="/image/bow.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -bottom-5 -left-8 xs:-bottom-6 xs:-left-10 sm:-bottom-8 sm:-left-14 z-30 w-[64px] xs:w-[74px] sm:w-[104px] h-auto -rotate-[12deg] drop-shadow-[0_12px_22px_rgba(0,0,0,0.42)]"
+              />
+
+              {/* Bottom-right: Crimson Folding Hand Fan */}
+              <img
+                src="/image/fan.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -bottom-4 -right-9 xs:-bottom-5 xs:-right-11 sm:-bottom-6 sm:-right-16 z-30 w-[72px] xs:w-[82px] sm:w-[116px] h-auto rotate-[10deg] drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]"
+              />
+
+              <RealisticIPhone
+                size="hero"
+                variant="black-titanium"
+                dynamicIslandSize="lg"
+                className="relative z-20 w-[200px] xs:w-[220px] sm:w-[268px] md:w-[286px] aspect-[9/19.2]"
+              >
+                {viewMode === "live" ? (
+                  <iframe
+                    key={`${currentTemplate.id}-${currentIframeSrc}`}
+                    id="hero-template-iframe"
+                    src={currentIframeSrc}
+                    onLoad={handleIframeLoad}
+                    className="w-full h-full border-0 block bg-white"
+                    title={`${currentTemplate.name} Interactive Wedding Invitation`}
+                  />
+                ) : (
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setViewMode("live")}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setViewMode("live");
+                      }
+                    }}
+                    className="relative w-full h-full cursor-pointer group"
+                  >
+                    {activeIndex === 0 ? (
+                      <img
+                        src="/image/hero/lace-bow-invitation.jpg"
+                        alt="Mother of Pearl silk & lace cover"
+                        className="w-full h-full object-cover block"
+                      />
+                    ) : (
+                      <TemplatePhoneArt tpl={currentTemplate} />
+                    )}
+                    <div className="absolute inset-x-0 bottom-8 sm:bottom-10 flex justify-center pointer-events-none">
+                      <span className="bg-white/95 text-[#3E1820] text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.14em] px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg">
+                        {isFr ? "Toucher pour explorer →" : "Tap to explore live →"}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              )}
-            </RealisticIPhone>
+                )}
+              </RealisticIPhone>
+            </div>
 
             <button
               type="button"
               onClick={goNext}
               aria-label={isFr ? "Modèle suivant" : "Next template"}
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
+              className="relative z-40 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#3E1820] border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer shrink-0"
             >
               <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
 
           {/* Explorable Template Selector Pills below iPhone (4 real templates) */}
-          <div className="mt-4 sm:mt-5 flex flex-col items-center gap-2 w-full max-w-[440px]">
+          <div className="mt-7 sm:mt-9 flex flex-col items-center gap-2 w-full max-w-[440px]">
             <div className="flex flex-wrap items-center justify-center gap-1.5">
               {EXPLORABLE_TEMPLATES.map((tpl, idx) => {
                 const isSelected = idx === activeIndex;

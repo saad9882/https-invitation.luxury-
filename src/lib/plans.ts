@@ -59,7 +59,7 @@ export const PLANS: Record<PlanId, Plan> = {
       "Your colors & info applied",
       "Free personalized envelope and seal",
       "RSVP included",
-      "2 languages included (any language of the world)",
+      "2 languages included (English & French)",
       "2 design revision rounds + unlimited info rounds",
     ],
     features: {

@@ -68,14 +68,14 @@ const DROPDOWNS: DropdownConfig[] = [
         href: "/pricing/essential",
       },
       {
-        labelEn: "Premium — €250",
-        labelFr: "Premium — 250 €",
+        labelEn: "Premium — €575",
+        labelFr: "Premium — 575 €",
         href: "/pricing/premium",
         badge: "POPULAR",
       },
       {
-        labelEn: "Excellence — €390",
-        labelFr: "Excellence — 390 €",
+        labelEn: "Excellence — €975",
+        labelFr: "Excellence — 975 €",
         href: "/pricing/excellence",
       },
     ],
@@ -178,10 +178,12 @@ function CherubEmblem() {
 export function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
-  const { language, toggleLanguage } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   const isFr = language === "fr";
 
   const [activeDropdown, setActiveDropdown] = useState<DropdownKey>(null);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [mobileLangMenuOpen, setMobileLangMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<DropdownKey>("invitations");
   const [showGiftModal, setShowGiftModal] = useState(false);
@@ -189,6 +191,7 @@ export function Navbar() {
   const [isSignedIn, setIsSignedIn] = useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
+  const langDropdownRef = useRef<HTMLDivElement | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -208,6 +211,8 @@ export function Navbar() {
 
   useEffect(() => {
     setActiveDropdown(null);
+    setLangMenuOpen(false);
+    setMobileLangMenuOpen(false);
     setMobileOpen(false);
   }, [pathname]);
 
@@ -215,6 +220,8 @@ export function Navbar() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveDropdown(null);
+        setLangMenuOpen(false);
+        setMobileLangMenuOpen(false);
         setMobileOpen(false);
         setShowGiftModal(false);
       }
@@ -222,6 +229,12 @@ export function Navbar() {
     const handleClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setActiveDropdown(null);
+        setLangMenuOpen(false);
+      } else if (
+        langDropdownRef.current &&
+        !langDropdownRef.current.contains(e.target as Node)
+      ) {
+        setLangMenuOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -345,16 +358,71 @@ export function Navbar() {
               <span>{isFr ? "Cadeau du jour" : "Today's gift"}</span>
             </button>
 
-            {/* EN · EUR Language & Currency */}
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              title={isFr ? "Switch to English" : "Passer en Français"}
-              className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-[#5C1E2B] hover:opacity-75 transition-opacity bg-transparent border-0 p-1 cursor-pointer uppercase"
-            >
-              <Globe className="w-3.5 h-3.5 text-[#5C1E2B]" strokeWidth={1.75} />
-              <span>{isFr ? "FR · EUR" : "EN · EUR"}</span>
-            </button>
+            {/* Language Selector Dropdown (English & French only) */}
+            <div ref={langDropdownRef} className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveDropdown(null);
+                  setLangMenuOpen((v) => !v);
+                }}
+                aria-expanded={langMenuOpen}
+                aria-haspopup="listbox"
+                aria-label={isFr ? "Choisir la langue" : "Select language"}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD1D5] bg-white/85 hover:bg-white px-3 py-1.5 text-[11.5px] font-semibold tracking-[0.04em] text-[#5C1E2B] transition-colors cursor-pointer"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#5C1E2B]" strokeWidth={1.75} />
+                <span>{isFr ? "Français" : "English"}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-[#7A6F72] transition-transform duration-200 ${
+                    langMenuOpen ? "rotate-180 text-[#5C1E2B]" : ""
+                  }`}
+                  strokeWidth={1.75}
+                />
+              </button>
+
+              {langMenuOpen && (
+                <div
+                  role="listbox"
+                  aria-label={isFr ? "Options de langue" : "Language options"}
+                  className="absolute right-0 mt-2 w-[176px] rounded-[14px] border border-[#E6DCE0] bg-white p-1.5 shadow-[0_18px_40px_rgba(32,12,18,0.14)] z-[80]"
+                >
+                  {(
+                    [
+                      { code: "en", label: "English", tag: "EN" },
+                      { code: "fr", label: "Français", tag: "FR" },
+                    ] as const
+                  ).map((opt) => {
+                    const selected = language === opt.code;
+                    return (
+                      <button
+                        key={opt.code}
+                        type="button"
+                        role="option"
+                        aria-selected={selected}
+                        onClick={() => {
+                          setLanguage(opt.code);
+                          setLangMenuOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between rounded-[10px] px-3 py-2 text-left text-[12.5px] transition-colors border-0 cursor-pointer ${
+                          selected
+                            ? "bg-[#F7F1F3] text-[#5C1E2B] font-semibold"
+                            : "bg-white text-[#3E3436] hover:bg-[#FAF7F5] font-medium"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span className="text-[10px] font-bold tracking-[0.08em] text-[#8E7D82]">
+                            {opt.tag}
+                          </span>
+                          <span>{opt.label}</span>
+                        </span>
+                        {selected && <Check className="w-3.5 h-3.5 text-[#5C1E2B]" strokeWidth={2.2} />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
 
             {/* Sign in / Dashboard */}
             <Link
@@ -475,14 +543,65 @@ export function Navbar() {
             </div>
 
             <div className="mt-5 pt-4 border-t border-[#E6DCE0] flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={toggleLanguage}
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-[#5C1E2B] bg-transparent border border-[#DFD2D5] rounded-full px-3.5 py-2 cursor-pointer"
-              >
-                <Globe className="w-3.5 h-3.5" />
-                <span>{isFr ? "FR · EUR" : "EN · EUR"}</span>
-              </button>
+              {/* Mobile Language Dropdown (English & French only) */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setMobileLangMenuOpen((v) => !v)}
+                  aria-expanded={mobileLangMenuOpen}
+                  aria-haspopup="listbox"
+                  className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold tracking-[0.04em] text-[#5C1E2B] bg-white border border-[#DFD2D5] rounded-full px-3.5 py-2 cursor-pointer"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>{isFr ? "Français" : "English"}</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      mobileLangMenuOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {mobileLangMenuOpen && (
+                  <div
+                    role="listbox"
+                    className="absolute left-0 bottom-full mb-2 w-[172px] rounded-[14px] border border-[#E6DCE0] bg-white p-1.5 shadow-[0_14px_34px_rgba(32,12,18,0.16)] z-[80]"
+                  >
+                    {(
+                      [
+                        { code: "en", label: "English", tag: "EN" },
+                        { code: "fr", label: "Français", tag: "FR" },
+                      ] as const
+                    ).map((opt) => {
+                      const selected = language === opt.code;
+                      return (
+                        <button
+                          key={opt.code}
+                          type="button"
+                          role="option"
+                          aria-selected={selected}
+                          onClick={() => {
+                            setLanguage(opt.code);
+                            setMobileLangMenuOpen(false);
+                          }}
+                          className={`w-full flex items-center justify-between rounded-[10px] px-3 py-2 text-left text-[12.5px] border-0 cursor-pointer ${
+                            selected
+                              ? "bg-[#F7F1F3] text-[#5C1E2B] font-semibold"
+                              : "bg-white text-[#3E3436] hover:bg-[#FAF7F5] font-medium"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className="text-[10px] font-bold tracking-[0.08em] text-[#8E7D82]">
+                              {opt.tag}
+                            </span>
+                            <span>{opt.label}</span>
+                          </span>
+                          {selected && <Check className="w-3.5 h-3.5 text-[#5C1E2B]" strokeWidth={2.2} />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
 
               <div className="flex items-center gap-3">
                 <Link
