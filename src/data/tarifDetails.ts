@@ -96,7 +96,7 @@ export const TARIF_DETAILS: Record<TarifSlug, TarifDetailConfig> = {
       "Paiement unique · Sans abonnement",
     ],
     previewDemoUrl: "/demos/template_3/index.html",
-    previewImage: "/demos/template_3/assets/display.png",
+    previewImage: "/demos/template_3/assets/display.webp",
     previewBadgeEn: "THE DESIGN AS IT IS",
     previewBadgeFr: "LE MODÈLE TEL QUEL",
     everythingHeadingEn: "Everything Essential includes.",

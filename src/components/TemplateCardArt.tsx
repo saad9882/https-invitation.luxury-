@@ -14,8 +14,9 @@ export function TemplatePhoneArt({ tpl }: { tpl: TemplateSummary }) {
       return (
         <div className="relative w-full h-full bg-[#FDF9F4] flex flex-col items-center justify-center overflow-hidden select-none">
           <img
-            src="/demos/M%26S/background.png"
+            src="/demos/M%26S/background.webp"
             alt="M&S Botanical Blush cover"
+            loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="relative z-10 flex flex-col items-center text-center px-3">
@@ -38,6 +39,8 @@ export function TemplatePhoneArt({ tpl }: { tpl: TemplateSummary }) {
         <img
           src={tpl.phoneImage}
           alt={`${tpl.name} phone preview`}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover block"
         />
       );
@@ -119,8 +122,9 @@ export function TemplateOpenCardArt({ tpl }: { tpl: TemplateSummary }) {
       return (
         <div className="relative w-full h-full bg-[#FDF9F4] flex flex-col items-center justify-between p-3 text-center overflow-hidden select-none">
           <img
-            src="/demos/M%26S/background.png"
+            src="/demos/M%26S/background.webp"
             alt="M&S Botanical Blush card"
+            loading="lazy"
             className="absolute inset-0 w-full h-full object-cover opacity-90"
           />
           <div className="relative z-10 mt-6 bg-[#FDF9F4]/88 backdrop-blur-sm border border-[#D89AA8]/40 rounded-[8px] px-2.5 py-4 w-[86%] shadow-sm">
@@ -331,7 +335,7 @@ export function SaveTheDateScreenArt({ item }: { item: SaveTheDateTemplate }) {
     case "palais-3d":
       return (
         <div className="relative w-full h-full bg-[#FAF6EE] flex flex-col items-center justify-center overflow-hidden select-none">
-          <img src="/demos/save-the-dates/muslim.png" alt={item.name} className="w-full h-full object-cover" />
+          <img src="/demos/save-the-dates/muslim.webp" alt={item.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
             <span className="text-[4.5px] tracking-[0.22em] uppercase text-[#8A692C]">3D POP-UP</span>
             <span className="font-serif italic text-[14px] text-[#4C3612] mt-0.5">
@@ -344,7 +348,7 @@ export function SaveTheDateScreenArt({ item }: { item: SaveTheDateTemplate }) {
     case "chateau-3d":
       return (
         <div className="relative w-full h-full bg-[#FAF6EE] flex flex-col items-center justify-center overflow-hidden select-none">
-          <img src="/demos/save-the-dates/france.png" alt={item.name} className="w-full h-full object-cover" />
+          <img src="/demos/save-the-dates/france.webp" alt={item.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3 pt-4">
             <span className="text-[4.5px] tracking-[0.22em] uppercase text-[#756862]">3D POP-UP</span>
             <span className="font-serif italic text-[14px] text-[#3B302C] mt-0.5">
@@ -359,6 +363,8 @@ export function SaveTheDateScreenArt({ item }: { item: SaveTheDateTemplate }) {
         <img
           src={item.phoneImage}
           alt={item.name}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover block"
         />
       );

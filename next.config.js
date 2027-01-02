@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
@@ -8,7 +9,7 @@ const nextConfig = {
       },
     ],
   },
-  optimizeFonts: false,
+  optimizeFonts: true,
   experimental: {
     outputFileTracingIncludes: {
       '/invite/**': ['./src/templates-source/**/*', './public/demos/**/*'],

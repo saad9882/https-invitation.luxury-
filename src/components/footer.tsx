@@ -72,15 +72,41 @@ export function Footer() {
             ))}
           </ul>
           <div className="flex w-fit justify-center gap-2">
-            <button className="text-[#2A2726] hover:text-[#7A7571] p-1.5 focus:outline-none">
-              <i className="fa-brands fa-twitter text-lg" />
-            </button>
-            <button className="text-[#2A2726] hover:text-[#7A7571] p-1.5 focus:outline-none">
-              <i className="fa-brands fa-instagram text-lg" />
-            </button>
-            <button className="text-[#2A2726] hover:text-[#7A7571] p-1.5 focus:outline-none">
-              <i className="fa-brands fa-pinterest text-lg" />
-            </button>
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Twitter"
+              className="text-[#2A2726] hover:text-[#7A7571] p-1.5 transition-colors"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="text-[#2A2726] hover:text-[#7A7571] p-1.5 transition-colors"
+            >
+              <svg className="w-4 h-4 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="1.9" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a
+              href="https://pinterest.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Pinterest"
+              className="text-[#2A2726] hover:text-[#7A7571] p-1.5 transition-colors"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.64 19.31c-.05-.83-.09-2.1.02-3 .1-.82.66-5.2.66-5.2s-.17-.34-.17-.84c0-.79.46-1.38 1.03-1.38.48 0 .72.36.72.8 0 .49-.31 1.22-.47 1.9-.14.57.28 1.03.84 1.03 1.01 0 1.78-1.06 1.78-2.6 0-1.36-.98-2.31-2.37-2.31-1.62 0-2.57 1.21-2.57 2.46 0 .49.19 1.01.42 1.29a.17.17 0 0 1 .04.16c-.04.18-.14.57-.16.65-.03.11-.09.13-.2.08-.75-.35-1.22-1.45-1.22-2.33 0-1.9 1.38-3.64 3.98-3.64 2.09 0 3.71 1.49 3.71 3.48 0 2.08-1.31 3.75-3.13 3.75-.61 0-1.18-.32-1.38-.69l-.38 1.44c-.14.53-.51 1.19-.76 1.6A10 10 0 1 0 12 2Z" />
+              </svg>
+            </a>
           </div>
         </div>
         <p

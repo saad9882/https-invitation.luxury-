@@ -197,21 +197,27 @@ export function TarifDetailView({ activeSlug }: TarifDetailViewProps) {
             <div className="relative bg-[#EAE4DC] rounded-[1.5rem] sm:rounded-[1.75rem] p-5 sm:p-10 min-h-[390px] sm:min-h-[520px] flex flex-col items-center justify-center overflow-hidden shadow-sm border border-[#DFD7CB]">
               {/* Subtle stationery props around the phone */}
               <img
-                src="/demos/template_3/assets/envelope.png"
+                src="/demos/template_3/assets/envelope.webp"
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
                 className="pointer-events-none select-none hidden sm:block absolute top-7 left-7 w-24 h-auto opacity-85 -rotate-6 drop-shadow-md rounded-sm"
               />
               <img
                 src="/demos/template_3/assets/flower.png"
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
                 className="pointer-events-none select-none hidden sm:block absolute bottom-10 left-6 w-24 h-auto opacity-80 rotate-12 drop-shadow-sm"
               />
               <img
-                src="/image/wedding-wax-seal.png"
+                src="/image/wedding-wax-seal.webp"
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
                 className="pointer-events-none select-none hidden sm:block absolute right-6 top-1/2 -translate-y-1/2 w-20 h-20 object-cover rounded-full opacity-90 shadow-md border-2 border-white/60"
               />
 

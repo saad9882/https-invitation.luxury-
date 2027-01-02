@@ -146,7 +146,8 @@ export function InteractiveSnowfall({ className = "" }: InteractiveSnowfallProps
       const rect = parent.getBoundingClientRect();
       width = Math.max(rect.width, 320);
       height = Math.max(rect.height, 320);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isSmallScreen = width < 768;
+      dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2);
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -154,9 +155,10 @@ export function InteractiveSnowfall({ className = "" }: InteractiveSnowfallProps
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Density scaled gently by viewport area, capped for performance
-      const areaFactor = Math.min(1.25, Math.max(0.55, (width * height) / (1440 * 800)));
-      const targetCount = prefersReducedMotion ? 55 : Math.round(285 * areaFactor);
+      // Density scaled gently by viewport area & device class for smooth mobile 60fps
+      const areaFactor = Math.min(1.15, Math.max(0.45, (width * height) / (1440 * 800)));
+      const baseDesktopCount = isSmallScreen ? 95 : 210;
+      const targetCount = prefersReducedMotion ? 40 : Math.round(baseDesktopCount * areaFactor);
 
       flakes.length = 0;
       for (let i = 0; i < targetCount; i++) {

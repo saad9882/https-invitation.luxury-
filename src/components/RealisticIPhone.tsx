@@ -135,6 +135,8 @@ export function RealisticIPhone({
                   src={imageSrc}
                   alt={imageAlt}
                   onError={onImageError}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover block"
                 />
               )

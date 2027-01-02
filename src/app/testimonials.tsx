@@ -1,9 +1,53 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useLanguage } from "@/lib/LanguageContext";
+
+function LazyTestimonialsVideo() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="mt-16 w-full max-w-4xl rounded-2xl overflow-hidden border border-white/10 shadow-2xl relative z-10 aspect-video bg-[#17090C]"
+    >
+      {shouldLoad ? (
+        <video
+          src="/image/reviews.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2B0F16] via-[#1C0A0E] to-[#120609] text-white/60 text-xs tracking-[0.2em] uppercase">
+          Loading Showcase...
+        </div>
+      )}
+    </div>
+  );
+}
 
 
 interface ReviewItem {
@@ -245,13 +289,15 @@ export function Testimonials() {
         ))}
       </div>
 
-      {/* Subtle film grain for a cinematic, storytelling feel */}
-      <svg className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.05] -z-10" style={{ mixBlendMode: "overlay" }}>
-        <filter id="grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#grain)" />
-      </svg>
+      {/* Subtle soft glow instead of expensive CPU SVG feTurbulence filter */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.08] -z-10"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 20%, rgba(201,165,107,0.4) 0%, transparent 65%)",
+        }}
+      />
 
       <div className="max-w-6xl mx-auto w-full px-6 flex flex-col items-center">
         {/* Section Header */}
@@ -280,17 +326,8 @@ export function Testimonials() {
           </Link>
         </div>
 
-        {/* Repeating luxury background video */}
-        <div className="mt-16 w-full max-w-4xl rounded-2xl overflow-hidden border border-white/10 shadow-2xl relative z-10 aspect-video">
-          <video
-            src="/reviews.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-          />
-        </div>
+        {/* Repeating luxury background video (lazy-mounted when scrolled near viewport) */}
+        <LazyTestimonialsVideo />
       </div>
 
       <style jsx>{`

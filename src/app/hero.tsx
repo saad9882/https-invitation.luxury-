@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
@@ -28,7 +27,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
   const isFr = language === "fr";
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [viewMode, setViewMode] = useState<"live" | "cover">("live");
+  const [viewMode, setViewMode] = useState<"live" | "cover">("cover");
   const [overrideDemoUrl, setOverrideDemoUrl] = useState<string | null>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -83,29 +82,56 @@ export function Hero({ activeDemoUrl }: HeroProps) {
 
   return (
     <section
-      className="relative min-h-[78vh] lg:min-h-[760px] w-full flex items-center overflow-hidden"
+      className="relative min-h-[78vh] lg:min-h-[760px] w-full flex items-center overflow-hidden bg-[#53111F]"
       style={{
         background:
-          "radial-gradient(ellipse at 68% 45%, #752535 0%, #611E2B 48%, #4F1521 82%, #41101B 100%)",
+          "radial-gradient(ellipse at 72% 45%, #7D1B2F 0%, #5B1322 48%, #470D19 82%, #360812 100%)",
       }}
     >
+      {/* Blended Bespoke Hero Background (background.png / background.webp + Ruby Vignette) */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <picture>
+          <source srcSet="/image/background.webp" type="image/webp" />
+          <img
+            src="/image/background.png"
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover object-[72%_center] sm:object-center opacity-[0.42] scale-[1.02]"
+          />
+        </picture>
+        {/* Warm ruby color-blend wash so background artwork melts naturally into the crimson identity */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(100deg, rgba(58,10,20,0.92) 0%, rgba(78,15,28,0.78) 44%, rgba(86,18,32,0.52) 72%, rgba(62,12,22,0.68) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 mix-blend-color opacity-60"
+          style={{ backgroundColor: "#75172A" }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            background: "linear-gradient(to top, rgba(48,8,16,0.72), transparent)",
+          }}
+        />
+      </div>
+
       {/* Interactive Cursor-Responsive Snowfall */}
       <InteractiveSnowfall className="z-10" />
 
       {/* Subtle Ambient Glow behind iPhone */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[10%] top-[20%] w-[360px] sm:w-[440px] h-[360px] sm:h-[440px] rounded-full bg-[#9D4052]/20 blur-[110px] z-[1]"
+        className="pointer-events-none absolute right-[10%] top-[20%] w-[360px] sm:w-[440px] h-[360px] sm:h-[440px] rounded-full bg-[#B53D54]/20 blur-[96px] z-[1]"
       />
 
       <div className="relative z-20 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-14 pt-24 sm:pt-28 lg:pt-[118px] pb-12 sm:pb-16 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8">
         {/* LEFT COLUMN: Clean Editorial Headline & CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: "easeOut" }}
-          className="lg:col-span-6 flex flex-col items-start text-left max-w-[540px]"
-        >
+        <div className="lg:col-span-6 flex flex-col items-start text-left max-w-[540px]">
           {/* Rating Row */}
           <div className="flex items-center gap-2 text-[12px] sm:text-[12.5px] text-white/90">
             <span className="flex items-center gap-0.5 text-[#E8AF82] tracking-tight text-[11.5px]">
@@ -189,15 +215,10 @@ export function Hero({ activeDemoUrl }: HeroProps) {
               {isFr ? "Comparer les formules" : "Compare plans"}
             </button>
           </div>
-        </motion.div>
+        </div>
 
         {/* RIGHT COLUMN: Explorable Interactive iPhone Template Showcase */}
-        <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.85, ease: "easeOut", delay: 0.12 }}
-          className="lg:col-span-6 relative flex flex-col items-center justify-center w-full"
-        >
+        <div className="lg:col-span-6 relative flex flex-col items-center justify-center w-full">
           {/* Mode & Template Header Bar above Phone */}
           <div className="mb-8 sm:mb-10 flex items-center justify-between w-full max-w-[300px] sm:max-w-[350px] gap-2 relative z-40">
             <div className="inline-flex items-center rounded-full bg-white/10 border border-white/15 p-0.5 backdrop-blur-sm">
@@ -268,6 +289,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
                 src="/image/swan.png"
                 alt=""
                 aria-hidden="true"
+                decoding="async"
                 className="pointer-events-none select-none absolute -top-7 -left-8 xs:-top-8 xs:-left-10 sm:-top-11 sm:-left-14 z-30 w-[56px] xs:w-[64px] sm:w-[92px] h-auto -rotate-[6deg] drop-shadow-[0_14px_24px_rgba(0,0,0,0.34)]"
               />
 
@@ -276,6 +298,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
                 src="/image/face.png"
                 alt=""
                 aria-hidden="true"
+                decoding="async"
                 className="pointer-events-none select-none absolute -top-7 -right-7 xs:-top-8 xs:-right-9 sm:-top-11 sm:-right-14 z-30 w-[56px] xs:w-[64px] sm:w-[90px] h-auto rotate-[10deg] drop-shadow-[0_14px_24px_rgba(0,0,0,0.36)]"
               />
 
@@ -284,6 +307,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
                 src="/image/bow.png"
                 alt=""
                 aria-hidden="true"
+                decoding="async"
                 className="pointer-events-none select-none absolute -bottom-5 -left-8 xs:-bottom-6 xs:-left-10 sm:-bottom-8 sm:-left-14 z-30 w-[64px] xs:w-[74px] sm:w-[104px] h-auto -rotate-[12deg] drop-shadow-[0_12px_22px_rgba(0,0,0,0.42)]"
               />
 
@@ -292,6 +316,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
                 src="/image/fan.png"
                 alt=""
                 aria-hidden="true"
+                decoding="async"
                 className="pointer-events-none select-none absolute -bottom-4 -right-9 xs:-bottom-5 xs:-right-11 sm:-bottom-6 sm:-right-16 z-30 w-[72px] xs:w-[82px] sm:w-[116px] h-auto rotate-[10deg] drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]"
               />
 
@@ -324,11 +349,16 @@ export function Hero({ activeDemoUrl }: HeroProps) {
                     className="relative w-full h-full cursor-pointer group"
                   >
                     {activeIndex === 0 ? (
-                      <img
-                        src="/image/hero/lace-bow-invitation.jpg"
-                        alt="Mother of Pearl silk & lace cover"
-                        className="w-full h-full object-cover block"
-                      />
+                      <picture>
+                        <source srcSet="/image/hero/lace-bow-invitation.webp" type="image/webp" />
+                        <img
+                          src="/image/hero/lace-bow-invitation.jpg"
+                          alt="Mother of Pearl silk & lace cover"
+                          fetchPriority="high"
+                          decoding="async"
+                          className="w-full h-full object-cover block"
+                        />
+                      </picture>
                     ) : (
                       <TemplatePhoneArt tpl={currentTemplate} />
                     )}
@@ -379,7 +409,7 @@ export function Hero({ activeDemoUrl }: HeroProps) {
                 : "Scroll inside the iPhone or switch designs above to explore"}
             </p>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -20,6 +20,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem("luxury_lang") || localStorage.getItem("awff_lang");
       if (stored === "en" || stored === "fr") {
         setLanguageState(stored as Language);
+        document.documentElement.lang = stored;
       }
     }
   }, []);
@@ -28,6 +29,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setLanguageState(lang);
     if (typeof window !== "undefined") {
       localStorage.setItem("luxury_lang", lang);
+      document.documentElement.lang = lang;
     }
   };
 

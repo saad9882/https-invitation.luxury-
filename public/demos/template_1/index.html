@@ -32,26 +32,6 @@
       --shadow: rgba(51, 35, 38, 0.04);
     }
 
-    @font-face {
-      font-family: 'Maryellen';
-      src: local('Maryellen Regular'), local('Maryellen'),
-        url('Maryellen.otf') format('opentype'),
-        url('Maryellen.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'Longa Iberica';
-      src: local('Longa Iberica Italic'), local('LongaIberica-Italic'),
-        url('LongaIberica-Italic.otf') format('opentype'),
-        url('LongaIberica-Italic.ttf') format('truetype');
-      font-weight: normal;
-      font-style: italic;
-      font-display: swap;
-    }
-
     *,
     *::before,
     *::after {
@@ -1555,13 +1535,13 @@
 
   <!-- ══ SPLASH ══ -->
   <div id="splash">
-    <video id="splashVideo" muted playsinline preload="auto">
+    <video id="splashVideo" muted playsinline preload="metadata" poster="welcome1.png">
       <source src="splash.mp4#t=0.1" type="video/mp4" />
     </video>
   </div>
 
   <!-- AUDIO -->
-  <audio id="bgMusic" loop>
+  <audio id="bgMusic" loop preload="none">
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
 
@@ -1580,7 +1560,7 @@
           style="position: relative; width: 100%; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0; overflow: hidden; border: none; box-shadow: none; margin: 0; padding: 0;">
 
           <!-- Background Video (100% Opacity, Clear, Full Screen) -->
-          <video src="welcome.mp4" autoplay muted loop playsinline
+          <video src="welcome.mp4" autoplay muted loop playsinline preload="metadata" poster="welcome1.png"
             style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; filter: none; display: block; border: none;"></video>
 
           <!-- Overlaid text contents -->
@@ -2351,7 +2331,8 @@
       <div
         style="opacity: 0.4; font-size: 9px; font-family: 'Jost', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6B73;">
         Made with love by <a href="https://luxuryinvitation.co" target="_blank"
-          style="color: inherit; text-decoration: none; border-bottom: 1px dotted rgba(72, 54, 65, 0.4);">LUXURY Invitation</a>
+          style="color: inherit; text-decoration: none; border-bottom: 1px dotted rgba(72, 54, 65, 0.4);">LUXURY
+          Invitation</a>
       </div>
     </div>
   </footer>

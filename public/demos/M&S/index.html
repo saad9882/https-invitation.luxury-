@@ -806,7 +806,7 @@
        AUDIO ELEMENT (music.mp3)
        Placed in the same folder (or inside M&S/ if index.html is in parent)
        ========================================================================= -->
-  <audio id="bgMusic" loop preload="auto">
+  <audio id="bgMusic" loop preload="none">
     <!-- ASSET: music.mp3 — Background audio track -->
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
@@ -832,7 +832,7 @@
     <div class="splash-fallback-wash" aria-hidden="true"></div>
 
     <!-- ASSET: splash.mp4 — Full-screen intro splash video -->
-    <video id="splashVideo" class="splash-video" autoplay muted playsinline webkit-playsinline preload="auto">
+    <video id="splashVideo" class="splash-video" autoplay muted playsinline webkit-playsinline preload="metadata" poster="background.webp">
       <source src="splash.mp4" type="video/mp4" />
     </video>
 
@@ -884,7 +884,7 @@
       <!-- Watercolor Background with Continuous Ken Burns Motion -->
       <div class="bg-canvas-layer" aria-hidden="true">
         <!-- ASSET: background.png — Main invitation background image -->
-        <img id="bgArtwork" class="bg-artwork" src="background.png" alt="" />
+        <img id="bgArtwork" class="bg-artwork" src="background.webp" alt="" />
       </div>
 
       <!-- Soft Center Readability Veil -->

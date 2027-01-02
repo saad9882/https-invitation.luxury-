@@ -8,25 +8,25 @@ export function TemplateShowcase() {
     {
       id: "personal-story",
       title: "Personalized digital design with your story included",
-      image: "/image/wedding-hero.png",
+      image: "/image/wedding-hero.webp",
       hasOverlay: true,
     },
     {
       id: "classic-seal",
       title: "Classic wax seal digital detail",
-      image: "/image/wedding-wax-seal.png",
+      image: "/image/wedding-wax-seal.webp",
       hasOverlay: false,
     },
     {
       id: "editorial-theme",
       title: "Editorial layout color theme",
-      image: "/image/wedding-palette.png",
+      image: "/image/wedding-palette.webp",
       hasOverlay: false,
     },
     {
       id: "modern-rsvp",
       title: "Modern guest rsvp dashboard details",
-      image: "/image/wedding-rsvp-dashboard.png",
+      image: "/image/wedding-rsvp-dashboard.webp",
       hasOverlay: false,
     },
   ];
@@ -58,6 +58,8 @@ export function TemplateShowcase() {
               <img
                 src={tpl.image}
                 alt={tpl.title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover select-none pointer-events-none group-hover:scale-105 transition-transform duration-700"
               />
               

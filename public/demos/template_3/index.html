@@ -365,7 +365,7 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background: url('assets/download.jfif') no-repeat center center;
+            background: url('assets/download.webp') no-repeat center center;
             background-size: cover;
             z-index: 99999;
             display: flex;
@@ -879,11 +879,11 @@
 <body>
 
     <div id="splash-screen" class="splash-screen">
-        <video id="splash-video" src="assets/splash.mp4" poster="assets/download.jfif" playsinline preload="auto" muted></video>
+        <video id="splash-video" src="assets/splash.mp4" poster="assets/download.webp" playsinline preload="metadata" muted></video>
     </div>
 
     <section class="hero">
-        <video class="hero-video" autoplay loop muted playsinline>
+        <video class="hero-video" autoplay loop muted playsinline preload="metadata" poster="assets/download.webp">
             <source src="assets/background.mp4" type="video/mp4">
         </video>
         <div class="hero-content">
@@ -914,7 +914,7 @@
             <p class="section-sub">Everything you need to know</p>
 
             <div class="details-card">
-                <img class="details-bg" src="assets/display.png" alt="Villa Montalcino Display">
+                <img class="details-bg" src="assets/display.webp" alt="Villa Montalcino Display" loading="lazy">
                 <div class="details-overlay">
                     <span class="script">Location</span>
                     <h3 class="details-venue">Villa Montalcino</h3>
@@ -1012,7 +1012,7 @@
             <div class="gifts-wrap">
                 <h2 class="section-title script">Gifts</h2>
                 <p class="section-sub">A thoughtful gesture</p>
-                <img class="envelope-img" src="assets/envelope.png" alt="" data-deco>
+                <img class="envelope-img" src="assets/envelope.webp" alt="" data-deco loading="lazy">
                 <p class="gifts-copy">Your presence is the greatest gift of all. For those who wish to give a little
                     something, you can do so in the following ways:</p>
 
@@ -1129,14 +1129,14 @@
     <footer>
         <p class="script">Elisa &amp; Jhon</p>
         <p class="fdate">September 18, 2027</p>
-        <img class="footer-ornament" src="assets/footer.png" alt="" data-deco>
+        <img class="footer-ornament" src="assets/footer.webp" alt="" data-deco loading="lazy">
         <p class="credit">Built with love, just for you.</p>
     </footer>
 
     <div id="toast" role="status" aria-live="polite"></div>
 
     <!-- Background Music -->
-    <audio id="bg-music" src="assets/music.mp3" loop></audio>
+    <audio id="bg-music" src="assets/music.mp3" loop preload="none"></audio>
 
     <!-- Floating Audio Control -->
     <button id="music-control" class="music-toggle-btn" aria-label="Toggle background music" title="Toggle background music">
